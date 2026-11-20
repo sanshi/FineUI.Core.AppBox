@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model FineUI.Core.AppBox.Pages.Admin.RolePowerModel
 @{
     ViewData["Title"] = "RolePower";
@@ -113,80 +113,77 @@
 @section script {
 
     <script>
+var checkboxSelector = '.powers input[type=checkbox]',
+    selectedRowSelector = '.f-grid-row-selected',
+    selectedRowCheckboxSelector = selectedRowSelector + ' ' + checkboxSelector;
 
-        var checkboxSelector = '.powers input[type=checkbox]',
-            selectedRowSelector = '.f-grid-row-selected',
-            selectedRowCheckboxSelector = selectedRowSelector + ' ' + checkboxSelector;
+function onGrid2Contextmenu(event, rowId, rowIndex) {
+    F.ui.Menu2.show();
+    return false;
+}
 
-        function onGrid2Contextmenu(event, rowId, rowIndex) {
-            F.ui.Menu2.show();
-            return false;
+function renderPowers(value, params) {
+    var html = ['<ul class="powers">'];
+    (value || []).forEach(function (item, index) {
+        var itemId = 'power_checkbox_' + item.id;
+        // 权限名/标题是可编辑数据，拼进 HTML 前编码
+        var itemHtml = F.formatString('<li><span data-qtip="{0}">', F.htmlEncode(item.name));
+        itemHtml += F.formatString('<input id="{0}" type="checkbox" value="{1}">', itemId, parseInt(item.id, 10));
+        itemHtml += F.formatString('<label for="{0}">{1}</label>', itemId, F.htmlEncode(item.title));
+        itemHtml += '</span></li>';
+        html.push(itemHtml);
+    });
+    html.push('</ul>');
+    return html.join('');
+}
+
+function getAllCheckboxEls() {
+    return F.ui.Grid2.el.find(checkboxSelector);
+}
+
+function onSelectAllClick(event) {
+    selectPowerCheckboxs(true);
+}
+
+function onUnselectAllClick(event) {
+    selectPowerCheckboxs(false);
+}
+
+function selectPowerCheckboxs(checked) {
+    var selectedRows = F.ui.Grid2.el.find(selectedRowSelector);
+    if (selectedRows.length) {
+        F.ui.Grid2.el.find(selectedRowCheckboxSelector).prop('checked', checked);
+    } else {
+        F.ui.Grid2.el.find(checkboxSelector).prop('checked', checked);
+    }
+}
+
+function updateRolePowers(powerIds) {
+    getAllCheckboxEls().each(function () {
+        var checkboxEl = $(this),
+            checkboxValue = parseInt(checkboxEl.val(), 10);
+        if ((powerIds || []).indexOf(checkboxValue) >= 0) {
+            checkboxEl.prop('checked', true);
+        } else {
+            checkboxEl.prop('checked', false);
         }
+    });
+}
 
-        function renderPowers(value, params) {
-            var html = ['<ul class="powers">'];
-            $.each(value, function (index, item) {
-                var itemId = 'power_checkbox_' + item.id;
-                // 权限名/标题是可编辑数据，拼进 HTML 前编码
-                var itemHtml = F.formatString('<li><span data-qtip="{0}">', F.htmlEncode(item.name));
-                itemHtml += F.formatString('<input id="{0}" type="checkbox" value="{1}">', itemId, parseInt(item.id, 10));
-                itemHtml += F.formatString('<label for="{0}">{1}</label>', itemId, F.htmlEncode(item.title));
-                itemHtml += '</span></li>';
-                html.push(itemHtml);
-            });
-            html.push('</ul>');
-            return html.join('');
+function savePowers() {
+    var selectedPowerIDs = [];
+    getAllCheckboxEls().each(function () {
+        var checkboxEl = $(this),
+            checkboxValue = parseInt(checkboxEl.val(), 10);
+        if (checkboxEl.prop('checked')) {
+            selectedPowerIDs.push(checkboxValue);
         }
+    });
 
-        function getAllCheckboxEls() {
-            return F.ui.Grid2.el.find(checkboxSelector);
-        }
-
-        function onSelectAllClick(event) {
-            selectPowerCheckboxs(true);
-        }
-
-        function onUnselectAllClick(event) {
-            selectPowerCheckboxs(false);
-        }
-
-        function selectPowerCheckboxs(checked) {
-            var selectedRows = F.ui.Grid2.el.find(selectedRowSelector);
-            if (selectedRows.length) {
-                F.ui.Grid2.el.find(selectedRowCheckboxSelector).prop('checked', checked);
-            } else {
-                F.ui.Grid2.el.find(checkboxSelector).prop('checked', checked);
-            }
-        }
-
-
-        function updateRolePowers(powerIds) {
-            getAllCheckboxEls().each(function () {
-                var checkboxEl = $(this), checkboxValue = parseInt(checkboxEl.val(), 10);
-                if ($.inArray(checkboxValue, powerIds) >= 0) {
-                    checkboxEl.prop('checked', true);
-                } else {
-                    checkboxEl.prop('checked', false);
-                }
-            });
-        }
-
-
-        function savePowers() {
-            var selectedPowerIDs = [];
-            getAllCheckboxEls().each(function () {
-                var checkboxEl = $(this), checkboxValue = parseInt(checkboxEl.val(), 10);
-                if (checkboxEl.prop('checked')) {
-                    selectedPowerIDs.push(checkboxValue);
-                }
-            });
-
-
-            // 触发后台事件
-            F.customEvent('Grid2_SavePowers', {
-                powerIDs: selectedPowerIDs
-            });
-        }
-
-    </script>
+    // 触发后台事件
+    F.customEvent('Grid2_SavePowers', {
+        powerIDs: selectedPowerIDs
+    });
+}
+</script>
 }

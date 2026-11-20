@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model FineUI.Core.AppBox.Pages.Admin.DeptUserNewModel
 @{
     ViewData["Title"] = "DeptUserNew";
@@ -67,49 +67,48 @@
 @section script {
 
     <script>
+// 缓存的行数据
+var cachedRows = {};
 
-         // 缓存的行数据
-        var cachedRows = {};
+function updateLabelResult() {
+    var selectedRowIds = F.ui.Grid1.getSelectedRows();
 
-        function updateLabelResult() {
-            var selectedRowIds = F.ui.Grid1.getSelectedRows();
+    if (!selectedRowIds.length) {
+        F.ui.labSelectedUsers.setText('尚未选中任何用户');
+    } else {
+        var result = [];
+        (selectedRowIds || []).forEach(function (item, index) {
+            var rowId = item,
+                rowData = cachedRows[rowId];
 
-            if (!selectedRowIds.length) {
-                F.ui.labSelectedUsers.setText('尚未选中任何用户');
-            } else {
-                var result = [];
-                $.each(selectedRowIds, function (index, item) {
-                    var rowId = item, rowData = cachedRows[rowId];
+            var name = rowData.values['Name'];
+            var chineseName = rowData.values['ChineseName'];
 
-                    var name = rowData.values['Name'];
-                    var chineseName = rowData.values['ChineseName'];
+            result.push(`<strong>${F.htmlEncode(chineseName)}</strong>（${F.htmlEncode(name)}）`);
+        });
+        F.ui.labSelectedUsers.setText(`选中了 <strong>${result.length}</strong> 位用户：${result.join(', ')}`);
+    }
+}
 
-                    result.push(`<strong>${F.htmlEncode(chineseName)}</strong>（${F.htmlEncode(name)}）`);
-                });
-                F.ui.labSelectedUsers.setText(`选中了 <strong>${result.length}</strong> 位用户：${result.join(', ')}`);
-            }
+// 缓存当前页选中行的数据
+function cacheCurrentPage() {
+    (F.ui.Grid1.getSelectedRows(true) || []).forEach(function (item, index) {
+        var rowId = item.id;
+        if (!cachedRows[rowId]) {
+            cachedRows[rowId] = item;
         }
+    });
+}
 
-        // 缓存当前页选中行的数据
-        function cacheCurrentPage() {
-            $.each(F.ui.Grid1.getSelectedRows(true), function (index, item) {
-                var rowId = item.id;
-                if (!cachedRows[rowId]) {
-                    cachedRows[rowId] = item;
-                }
-            });
-        }
+function onGrid1SelectionChange(event) {
+    cacheCurrentPage();
+    updateLabelResult();
+}
 
-        function onGrid1SelectionChange(event) {
-            cacheCurrentPage();
-            updateLabelResult();
-        }
-
-        function onGrid1DataLoad(event) {
-            cacheCurrentPage();
-            updateLabelResult();
-        }
-
-    </script>
+function onGrid1DataLoad(event) {
+    cacheCurrentPage();
+    updateLabelResult();
+}
+</script>
 
 }
