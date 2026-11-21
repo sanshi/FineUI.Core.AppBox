@@ -32,7 +32,7 @@
                 cursor: pointer;
             }
 
-                ul.main li.f-state-hover,
+                ul.main li:hover,
                 ul.main li.f-state-active {
                     border-style: solid;
                     border-width: 3px;
@@ -55,7 +55,7 @@
                     box-shadow: 2px 2px 5px 0 rgba(0, 0, 0, 0.2);
                 }
 
-                ul.main li.f-state-hover img,
+                ul.main li:hover img,
                 ul.main li.f-state-active img {
                     box-shadow: none;
                 }
@@ -211,11 +211,7 @@
     <script>
         F.ready(function () {
             // 选择主题窗口
-            $('#themecontainer li').hover(function () {
-                $(this).addClass('f-state-hover');
-            }, function () {
-                $(this).removeClass('f-state-hover');
-            }).click(function (event) {
+            $('#themecontainer li').click(function (event) {
                 event.preventDefault();
                 //var imgSrcRegex = /([^\.\/]+)\.png$/.exec(imgSrc);
                 var imgNode = $(this).find('img');
