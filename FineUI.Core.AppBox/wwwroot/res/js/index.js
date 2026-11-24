@@ -6,9 +6,9 @@
  */
 
 // 获取后台定义的侧边栏宽度
-var SIDEBAR_WIDTH_CONSTANT = parseInt($('html').css('--sidebar-width'), 10);
+var SIDEBAR_WIDTH_CONSTANT = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--sidebar-width'), 10);
 // 获取后台定义的侧边栏微型模式宽度
-var SIDEBAR_MINIMODE_WIDTH_CONSTANT = parseInt($('html').css('--sidebar-minimode-width'), 10);
+var SIDEBAR_MINIMODE_WIDTH_CONSTANT = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--sidebar-minimode-width'), 10);
 
 // _sidebarWidth变量会随着用户拖动分隔条而改变
 var _sidebarWidth = SIDEBAR_WIDTH_CONSTANT;
@@ -73,7 +73,7 @@ function collapseSidebar() {
 function toggleSidebar(collapsed) {
     var sidebarRegion = F(PARAMS.sidebarRegion);
     var treeMenu = F(PARAMS.treeMenu);
-    var sideheaderEl = $('#sideheader');
+    var sideheaderEl = document.getElementById('sideheader');
     var currentCollapsed = getFoldButtonStatus();
 
     if (F.isUND(collapsed)) {
@@ -86,13 +86,13 @@ function toggleSidebar(collapsed) {
         setFoldButtonStatus(collapsed);
 
         if (!collapsed) {
-            sideheaderEl.removeClass('minimode');
+            sideheaderEl?.classList.remove('minimode');
             sidebarRegion.setWidth(_sidebarWidth);
             sidebarRegion.setSplitDraggable(true);
             treeMenu.miniMode = false;
             treeMenu.loadData();
         } else {
-            sideheaderEl.addClass('minimode');
+            sideheaderEl?.classList.add('minimode');
             sidebarRegion.setWidth(SIDEBAR_MINIMODE_WIDTH_CONSTANT);
             sidebarRegion.setSplitDraggable(false);
             treeMenu.miniMode = true;

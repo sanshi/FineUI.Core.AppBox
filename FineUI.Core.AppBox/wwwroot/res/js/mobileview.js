@@ -10,7 +10,7 @@
  * 由折叠回调与尺寸检查调用 isSmallWindowWidth()，返回布尔值。
  */
 function isSmallWindowWidth() {
-    var windowWidth = $(window).width();
+    var windowWidth = document.documentElement.clientWidth;
     return windowWidth < 992;
 }
 
@@ -19,13 +19,13 @@ function isSmallWindowWidth() {
  * 由页面就绪和窗口 resize 调用；首次设置不启用过渡动画，之后启用 CSS 过渡。
  */
 function checkMobileView() {
-    var bodyEl = $('body');
-    var isMobileView = bodyEl.hasClass('mobileview');
+    const bodyEl = document.body;
+    var isMobileView = bodyEl.classList.contains('mobileview');
 
     if (isSmallWindowWidth()) {
         if (!isMobileView) {
             // 如果窗体宽度小于992px，但是尚未启用移动视图，则启用
-            bodyEl.addClass('mobileview');
+            bodyEl.classList.add('mobileview');
             F.viewPortExtraWidth = SIDEBAR_WIDTH_CONSTANT;
             
             // 更新为移动视图之前，要先展开左侧面板
@@ -43,7 +43,7 @@ function checkMobileView() {
     } else {
         if (isMobileView) {
             // 如果窗体宽度大于992px，但是已经启用移动视图，则禁用
-            bodyEl.removeClass('mobileview');
+            bodyEl.classList.remove('mobileview');
             F.viewPortExtraWidth = 0;
 
             // 更新为正常视图之前，要先隐藏侧边栏和遮罩层
@@ -54,8 +54,8 @@ function checkMobileView() {
     }
 
     // 第一次检查时不启用动画
-    if (!bodyEl.hasClass('mobileview-transition')) {
-        bodyEl.addClass('mobileview-transition');
+    if (!bodyEl.classList.contains('mobileview-transition')) {
+        bodyEl.classList.add('mobileview-transition');
     }
 
 }
@@ -65,8 +65,11 @@ function checkMobileView() {
  * 移动视图内部调用 hideMask()，例如点击遮罩或选择叶菜单后调用。
  */
 function hideMask() {
-    $('.mainpanel').removeClass('showsidebar');
-    $('.bodyregion .showsidebar-mask').hide();
+    document.querySelector('.mainpanel')?.classList.remove('showsidebar');
+    const mask = document.querySelector('.bodyregion .showsidebar-mask');
+    if (mask) {
+        mask.style.display = 'none';
+    }
     setFoldButtonStatus(true);
 }
 
@@ -75,8 +78,11 @@ function hideMask() {
  * 移动视图内部调用 showMask()；遮罩元素由首次点击折叠按钮时创建。
  */
 function showMask() {
-    $('.mainpanel').addClass('showsidebar');
-    $('.bodyregion .showsidebar-mask').show();
+    document.querySelector('.mainpanel')?.classList.add('showsidebar');
+    const mask = document.querySelector('.bodyregion .showsidebar-mask');
+    if (mask) {
+        mask.style.display = 'block';
+    }
     setFoldButtonStatus(false);
 }
 
@@ -88,20 +94,23 @@ function showMask() {
  */
 function onFoldClick(event) {
     if (isSmallWindowWidth()) {
-        var sidebarregionEl = $('.sidebarregion');
-        var bodyregionEl = $('.bodyregion');
+        const sidebar = document.querySelector('.sidebarregion');
+        const body = document.querySelector('.bodyregion');
 
-        // 创建遮罩层
-        var maskEl = bodyregionEl.find('.showsidebar-mask');
-        if (!maskEl.length) {
-            maskEl = $('<div class="showsidebar-mask"></div>').appendTo(bodyregionEl.find('>.f-panel-bodyct'));
-            maskEl.on('click', function () {
+        if (body && !body.querySelector('.showsidebar-mask')) {
+            const mask = document.createElement('div');
+            mask.className = 'showsidebar-mask';
+            body.querySelector(':scope > .f-panel-bodyct').append(mask);
+            mask.addEventListener('click', function () {
                 if (isSmallWindowWidth()) {
                     hideMask();
                 }
             });
 
-            sidebarregionEl.on('click', '.leftregion .f-tree-node-leaf', function () {
+            sidebar?.addEventListener('click', function (event) {
+                if (!event.target.closest('.leftregion .f-tree-node-leaf')) {
+                    return;
+                }
                 if (isSmallWindowWidth()) {
                     hideMask();
                 }

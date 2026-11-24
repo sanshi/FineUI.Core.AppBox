@@ -211,17 +211,21 @@
     <script>
         F.ready(function () {
             // 选择主题窗口
-            $('#themecontainer li').click(function (event) {
+            document.getElementById('themecontainer').addEventListener('click', function (event) {
+                    const item = event.target.closest('li');
+                    if (!item || !this.contains(item)) {
+                        return;
+                    }
                 event.preventDefault();
                 //var imgSrcRegex = /([^\.\/]+)\.png$/.exec(imgSrc);
-                var imgNode = $(this).find('img');
+                var imgNode = item.querySelector('img');
 
-                var themeName = imgNode.attr('data-value');
+                var themeName = imgNode.dataset.value;
                 F.cookie('Theme', themeName, {
                     expires: 100  // 单位：天
                 });
 
-                var themeTitle = imgNode.attr('alt');
+                var themeTitle = imgNode.alt;
                 F.cookie('Theme_Title', themeTitle, {
                     expires: 100  // 单位：天
                 });
@@ -237,19 +241,18 @@
             }
             themeName = themeName.toLowerCase();
             var activedNode;
-            $('#themecontainer li').each(function () {
-                var cnode = $(this);
-                if (cnode.find('img').attr('data-value').toLowerCase() === themeName) {
-                    cnode.addClass('f-state-active');
+            for (const item of document.querySelectorAll('#themecontainer li')) {
+                if (item.querySelector('img').dataset.value.toLowerCase() === themeName) {
+                    item.classList.add('f-state-active');
                     // 找到选中的节点
-                    activedNode = cnode;
-                    return false;
+                    activedNode = item;
+                    break;
                 }
-            });
+            }
 
             // 滚动到选中的节点
             if (activedNode) {
-                $(window).scrollTop(activedNode.position().top - 100);
+                window.scrollTo(0, activedNode.getBoundingClientRect().top + window.scrollY - 100);
             }
 
         });

@@ -160,12 +160,11 @@ function selectPowerCheckboxs(checked) {
 
 function updateRolePowers(powerIds) {
     getAllCheckboxEls().each(function () {
-        var checkboxEl = $(this),
-            checkboxValue = parseInt(checkboxEl.val(), 10);
+        const checkboxValue = parseInt(this.value, 10);
         if ((powerIds || []).indexOf(checkboxValue) >= 0) {
-            checkboxEl.prop('checked', true);
+            this.checked = true;
         } else {
-            checkboxEl.prop('checked', false);
+            this.checked = false;
         }
     });
 }
@@ -173,9 +172,8 @@ function updateRolePowers(powerIds) {
 function savePowers() {
     var selectedPowerIDs = [];
     getAllCheckboxEls().each(function () {
-        var checkboxEl = $(this),
-            checkboxValue = parseInt(checkboxEl.val(), 10);
-        if (checkboxEl.prop('checked')) {
+        const checkboxValue = parseInt(this.value, 10);
+        if (this.checked) {
             selectedPowerIDs.push(checkboxValue);
         }
     });

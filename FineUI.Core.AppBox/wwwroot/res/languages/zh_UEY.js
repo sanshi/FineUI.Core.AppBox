@@ -1,11 +1,11 @@
 (function(F){
-	$.extend(F.TabStrip.prototype,{
+	Object.assign(F.TabStrip.prototype,{
 		closeTabText:"ئېتېكىتكىنى ئېتىش",
 		closeOtherTabsText:"باشقا ئېتىكتىكىلارنى ئېتىش",
 		closeAllTabsText:"بارلىق ئېتىكتىكىلانى ئېتىش"
 	});
 	
-	$.extend(F.MessageBox.prototype,{
+	Object.assign(F.MessageBox.prototype,{
 		buttonText:{
 			ok:"مۇقىملاشتۇرۇش",
 			yes:"ھەئە",
@@ -14,7 +14,7 @@
 		}
 	});
 		
-	$.extend(F.Grid.prototype,{
+	Object.assign(F.Grid.prototype,{
 		sortASCText:"يۇقىرىدىن تۆۋەنگە",
 		sortDESCText:"تۆۋەندىن يۇقىرىغا",
 		columnsText:"قۇر",
@@ -28,7 +28,7 @@
 		filterMatchAny:"خالىغانچە تەقسىملەش"
 	});
 
-	$.extend(F.PagingToolbar.prototype,{
+	Object.assign(F.PagingToolbar.prototype,{
 		beforeText:"ىنچى",
 		afterText:"بەت{0}جەمئىي , بەت",
 		firstText:"بىرىنچى بەت",
@@ -39,44 +39,44 @@
 		emptyMsg:"سانلىق مەلۇمات يوق"
 	});
 	
-	$.extend(F.TextBox.prototype,{
+	Object.assign(F.TextBox.prototype,{
 		minLengthText:"كىرگۈزۈلگەن بەتنىڭ ئەڭ كىچىك ئۇزۇنلۇقى بولسا {0} ھېرىپ",
 		maxLengthText:"كىرگۈزۈلگەن بەتنىڭ ئەڭ چوڭ ئۇزۇنلۇقى بولسا {0} ھېرىپ",
 		requiredText:"بۇ كىرگۈزۈلگەن بەت چوقۇم كىرگۈزۈشكە تېگىشلىك بەت"
 	});
 	
-	$.extend(F.NumberBox.prototype,{
+	Object.assign(F.NumberBox.prototype,{
 		minText:"بۇ بەتنىڭ ئەڭ كىچىك قىممىتى {0}",
 		maxText:"بۇ بەتنىڭ ئەڭ چوڭ قىممىتى {0}",
 		nanText:"{0}ئۈنۈمى يوق قىممىتى بولسا",
 		negativeText:"كىرگۈزۈلگەن بەت مەنپىي سان بولماسلىقى كېرەك"
 	});
 	
-	$.extend(F.CheckBox.prototype, {
+	Object.assign(F.CheckBox.prototype, {
         requiredText:"بۇ كىرگۈزۈلگەن بەت چوقۇم كىرگۈزۈشكە تېگىشلىك بەت"
     });
 	
-	$.extend(F.CheckBoxList.prototype,{
+	Object.assign(F.CheckBoxList.prototype,{
 		requiredText:"ئەڭ ئاز دېگەندە بىر بەتنى تاللاڭ"
 	});
 	
-	$.extend(F.FileUpload.prototype,{
+	Object.assign(F.FileUpload.prototype,{
 		buttonText:"كۆرۈش..."
 	});
 
-	$.extend(F.DatePicker.prototype,{
+	Object.assign(F.DatePicker.prototype,{
 		minText:"كىرگۈزۈلىدىغان بۇ بەتنىڭ چېسلاسى چوقۇم {0}دىن كىيىن",
 		maxText:"كىرگۈزۈلىدىغان بۇ بەتنىڭ چېسلاسى چوقۇم  {0} دىن بۇرۇن",
 		invalidText:"{0} بولسا ئىناۋەتسىز چېسلا - چوقۇم فورماتقا ماس كېلىشى كېرەك： {1}"
 	});
 	
-	$.extend(F.ajax,{
+	Object.assign(F.ajax,{
 		errorMsg:"خاتالىق كۆرۈلدى！{0} ({1})",
 		timeoutErrorMsg:"ئىلتىماس ۋاقتى ئېشىپ كەتتى.",
 		networkErrorMsg: "تورغا ئۇلىنىش مەغلۇپ بولدى."
 	});
 	
-	$.extend(F.util,{
+	Object.assign(F.util,{
 		alertTitle:"دىئالوگ رامكىسىنى كۆرسىتىش",
 		confirmTitle:"دىئالوگ رامكىسىنى مۇقىملاشتۇرۇش",
 		promptTitle:"كىرگۈزۈڭ",
@@ -86,7 +86,7 @@
 		loading:"ھازىر يۈكلەۋاتىدۇ..."
 	});
 	
-	$.extend(F.wnd,{
+	Object.assign(F.wnd,{
 		closeButtonTooltip:"بۇ كۆزنەكنى ئېتىش",
 		formChangeConfirmMsg:"نۆۋەتتىكى تالون ئۆزگەرتىلگەن، ئۆزگەرتىشتىن ۋاز كېچەمسىز？"
 	});
