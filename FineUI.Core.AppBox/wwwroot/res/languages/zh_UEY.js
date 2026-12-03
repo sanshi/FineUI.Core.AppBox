@@ -14,7 +14,7 @@
 		}
 	});
 		
-	Object.assign(F.Grid.prototype,{
+	F.lang('Grid', {
 		sortASCText:"يۇقىرىدىن تۆۋەنگە",
 		sortDESCText:"تۆۋەندىن يۇقىرىغا",
 		columnsText:"قۇر",
@@ -64,7 +64,7 @@
 		buttonText:"كۆرۈش..."
 	});
 
-	Object.assign(F.DatePicker.prototype,{
+	F.lang('DatePicker', {
 		minText:"كىرگۈزۈلىدىغان بۇ بەتنىڭ چېسلاسى چوقۇم {0}دىن كىيىن",
 		maxText:"كىرگۈزۈلىدىغان بۇ بەتنىڭ چېسلاسى چوقۇم  {0} دىن بۇرۇن",
 		invalidText:"{0} بولسا ئىناۋەتسىز چېسلا - چوقۇم فورماتقا ماس كېلىشى كېرەك： {1}"
