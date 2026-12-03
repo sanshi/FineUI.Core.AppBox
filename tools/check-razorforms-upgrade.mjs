@@ -173,7 +173,7 @@ export function scanUpgradeProject(projectRoot) {
             if (entry.isDirectory() && !ignoredDirectories.has(entry.name.toLowerCase())) {
                 visit(filename);
             } else if (entry.isFile() && sourceExtensions.has(path.extname(entry.name))
-                && !/\.designer\.cs$|\.min\.js$|^FineUI(?:_nojq)?\.js$/i.test(entry.name)) {
+                && !/\.designer\.cs$|\.min\.js$|^FineUI(?:_jquery)?\.js$/i.test(entry.name)) {
                 const source = decoder.decode(readFileSync(filename));
                 findings.push(...inspectUpgradeSource(source, path.relative(root, filename).replaceAll('\\', '/')));
             }
