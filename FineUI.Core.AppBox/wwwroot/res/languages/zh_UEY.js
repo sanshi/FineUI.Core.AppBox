@@ -60,7 +60,7 @@
 		requiredText:"ئەڭ ئاز دېگەندە بىر بەتنى تاللاڭ"
 	});
 	
-	Object.assign(F.FileUpload.prototype,{
+	F.lang('FileUpload', {
 		buttonText:"كۆرۈش..."
 	});
 
