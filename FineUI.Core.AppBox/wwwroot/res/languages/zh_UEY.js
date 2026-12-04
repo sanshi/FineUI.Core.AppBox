@@ -28,7 +28,7 @@
 		filterMatchAny:"خالىغانچە تەقسىملەش"
 	});
 
-	Object.assign(F.PagingToolbar.prototype,{
+	F.lang('PagingToolbar', {
 		beforeText:"ىنچى",
 		afterText:"بەت{0}جەمئىي , بەت",
 		firstText:"بىرىنچى بەت",
