@@ -30,13 +30,14 @@
                         Width="150"></f:RenderField>
                     <f:RenderField For="Onlines.First().LoginTime" QuickSortField="true" FieldType="Date" Renderer="Date" RendererArgument="yyyy-MM-dd HH:mm"
                         Width="150"></f:RenderField>
-                    <f:RenderField For="Onlines.First().UserName" QuickSortField="true" Width="100"></f:RenderField>
-                    <f:RenderField For="Onlines.First().UserChineseName" QuickSortField="true" Width="100"></f:RenderField>
+                    @* 用户名和中文名通过 User 关联读取，数据库按关联字段排序。 *@
+                    <f:RenderField For="Onlines.First().UserName" SortField="User.Name" Width="100"></f:RenderField>
+                    <f:RenderField For="Onlines.First().UserChineseName" SortField="User.ChineseName" Width="100"></f:RenderField>
                     <f:RenderField For="Onlines.First().IPAdddress" ExpandUnusedSpace="true"></f:RenderField>
                     <f:RenderField EnableColumnHide="false" EnableHeaderMenu="false" Width="100">
                         <Commands>
                             <f:Command CommandName="Edit" Icon="Pencil" ToolTip="查看" WindowID="Window1" WindowTitle="查看用户信息"
-                                WindowIFrameUrlFormatString="@Url.Content("~/Admin/UserView?id={0}")" _WindowIFrameUrlFields="ID" />
+                                WindowIFrameUrlFormatString="@Url.Content("~/Admin/UserView?id={0}")" _WindowIFrameUrlFields="UserID" />
                         </Commands>
                     </f:RenderField>
                 </Columns>
