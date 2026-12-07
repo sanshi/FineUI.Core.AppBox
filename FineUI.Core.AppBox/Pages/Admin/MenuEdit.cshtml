@@ -36,8 +36,16 @@
                     <f:TextBox For="Menu.SortIndex"></f:TextBox>
                     <f:TextBox For="Menu.ViewPowerID" ID="tbxViewPower"></f:TextBox>
                     <f:TextBox For="Menu.NavigateUrl"></f:TextBox>
-                    <f:TextBox For="Menu.ImageUrl"></f:TextBox>
-                    <f:RadioButtonList ID="rblIconList" ColumnNumber="4" ShowEmptyLabel="true"></f:RadioButtonList>
+                    <f:TextBox For="Menu.ImageUrl">
+                        <Listeners>
+                            <f:Listener Event="change" Handler="onImageUrlChange" />
+                        </Listeners>
+                    </f:TextBox>
+                    <f:RadioButtonList ID="rblIconList" ColumnNumber="4" ShowEmptyLabel="true">
+                        <Listeners>
+                            <f:Listener Event="change" Handler="onIconListChange" />
+                        </Listeners>
+                    </f:RadioButtonList>
                     <f:TextArea For="Menu.Remark"></f:TextArea>
                 </Items>
             </f:SimpleForm>
@@ -51,20 +59,14 @@
 
     <script>
 
-        F.ready(function () {
+        // 选择预设图标时更新地址，手工输入预设地址时也同步单选列表。
+        function onIconListChange(event) {
+            F.ui.Menu_ImageUrl.setValue(this.getValue());
+        }
 
-            var iconList = F.ui.rblIconList;
-            var tbxIcon = F.ui.Menu_ImageUrl;
-
-            iconList.on('change', function () {
-                tbxIcon.setValue(iconList.getValue());
-            });
-
-            tbxIcon.on('change', function () {
-                iconList.setValue(tbxIcon.getValue());
-            });
-
-        });
+        function onImageUrlChange(event) {
+            F.ui.rblIconList.setValue(this.getValue());
+        }
 
     </script>
 }
