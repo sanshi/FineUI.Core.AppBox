@@ -1,11 +1,11 @@
 (function(F){
-	Object.assign(F.TabStrip.prototype,{
+	F.lang('TabStrip', {
 		closeTabText:"ئېتېكىتكىنى ئېتىش",
 		closeOtherTabsText:"باشقا ئېتىكتىكىلارنى ئېتىش",
 		closeAllTabsText:"بارلىق ئېتىكتىكىلانى ئېتىش"
 	});
 	
-	Object.assign(F.MessageBox.prototype,{
+	F.lang('MessageBox', {
 		buttonText:{
 			ok:"مۇقىملاشتۇرۇش",
 			yes:"ھەئە",
@@ -39,24 +39,24 @@
 		emptyMsg:"سانلىق مەلۇمات يوق"
 	});
 	
-	Object.assign(F.TextBox.prototype,{
+	F.lang('TextBox', {
 		minLengthText:"كىرگۈزۈلگەن بەتنىڭ ئەڭ كىچىك ئۇزۇنلۇقى بولسا {0} ھېرىپ",
 		maxLengthText:"كىرگۈزۈلگەن بەتنىڭ ئەڭ چوڭ ئۇزۇنلۇقى بولسا {0} ھېرىپ",
 		requiredText:"بۇ كىرگۈزۈلگەن بەت چوقۇم كىرگۈزۈشكە تېگىشلىك بەت"
 	});
 	
-	Object.assign(F.NumberBox.prototype,{
+	F.lang('NumberBox', {
 		minText:"بۇ بەتنىڭ ئەڭ كىچىك قىممىتى {0}",
 		maxText:"بۇ بەتنىڭ ئەڭ چوڭ قىممىتى {0}",
 		nanText:"{0}ئۈنۈمى يوق قىممىتى بولسا",
 		negativeText:"كىرگۈزۈلگەن بەت مەنپىي سان بولماسلىقى كېرەك"
 	});
 	
-	Object.assign(F.CheckBox.prototype, {
+	F.lang('CheckBox', {
         requiredText:"بۇ كىرگۈزۈلگەن بەت چوقۇم كىرگۈزۈشكە تېگىشلىك بەت"
     });
 	
-	Object.assign(F.CheckBoxList.prototype,{
+	F.lang('CheckBoxList', {
 		requiredText:"ئەڭ ئاز دېگەندە بىر بەتنى تاللاڭ"
 	});
 	
@@ -92,7 +92,7 @@
 	});
 
 
-	F.lang('calendar', {
+	F.lang('Calendar', {
 	    closeText: "ئېتىش",
 	    prevText: "&#x3C;ئالدىنقى ئاي",
 	    nextText: "كېيىنكى ئاي&#x3E;",
