@@ -229,6 +229,11 @@ function computeThemeVars(themeName, config) {
     const hoverBg = coreColors['hover-background-color'];
     const activeBg = coreColors['active-background-color'];
     const defaultBg = coreColors['default-background-color'];
+    // 正文为白色时，原本为白色或浅灰的表头统一用更浅的 #fafafa。彩色和深色主题保留自己的底色。
+    const whiteContent = /^#(?:fff|ffffff)$/i.test(contentBg);
+    const neutralHeader = /^#(?:fff|ffffff|f6f6f6)$/i.test(defaultBg);
+    precomputed['grid-header-background-color'] = c['grid-header-background-color'] ||
+        (whiteContent && neutralHeader ? '#fafafa' : defaultBg);
     const primaryBg = derived['primary-background-color'];
 
     if (contentBg && contentBg.startsWith('#')) {

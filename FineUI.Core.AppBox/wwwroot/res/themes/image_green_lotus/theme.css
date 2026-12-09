@@ -40,6 +40,7 @@
     --f-index-active-text-color: #fff;
 
     /* 预计算颜色 */
+    --f-grid-header-background-color: #fafafa;
     --f-content-bg-darken-1: #fcfcfc;
     --f-content-bg-darken-4: #f5f5f5;
     --f-content-bg-darken-5: #f2f2f2;
