@@ -9,7 +9,7 @@ namespace FineUI.Core.AppBox.Pages.Admin
 		protected FineUI.Core.Region Region1;
 		protected FineUI.Core.Grid Grid1;
 		protected FineUI.Core.Region Region2;
-		protected FineUI.Core.TwinTriggerBox ttbSearchMessage;
+		protected FineUI.Core.TriggerBox tbxSearchMessage;
 		protected FineUI.Core.Grid Grid2;
 		protected FineUI.Core.Toolbar Toolbar1;
 		protected FineUI.Core.Button btnDeleteSelected;

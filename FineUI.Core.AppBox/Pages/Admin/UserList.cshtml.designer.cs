@@ -7,7 +7,7 @@ namespace FineUI.Core.AppBox.Pages.Admin
 	{
 		protected FineUI.Core.Panel Panel1;
 		protected FineUI.Core.FormRow FormRow1;
-		protected FineUI.Core.TwinTriggerBox ttbSearchMessage;
+		protected FineUI.Core.TriggerBox tbxSearchMessage;
 		protected FineUI.Core.RadioButtonList rblEnableStatus;
 		protected FineUI.Core.Grid Grid1;
 		protected FineUI.Core.DropDownList ddlGridPageSize;

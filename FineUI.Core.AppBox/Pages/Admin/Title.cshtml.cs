@@ -53,7 +53,7 @@ namespace FineUI.Core.AppBox.Pages.Admin
         {
             IQueryable<Title> q = DB.Titles;
 
-            string searchText = ttbSearchMessage.Text?.Trim();
+            string searchText = tbxSearchMessage.Text?.Trim();
             if (!String.IsNullOrEmpty(searchText))
             {
                 q = q.Where(p => p.Name.Contains(searchText));
@@ -98,20 +98,8 @@ namespace FineUI.Core.AppBox.Pages.Admin
             await LoadDataAsync();
         }
 
-        protected async Task ttbSearchMessage_Trigger1ClickAsync(object sender, EventArgs e)
+        protected async Task tbxSearchMessage_SearchAsync(object sender, EventArgs e)
         {
-            // 清空输入框的内容，并隐藏清空图标
-            ttbSearchMessage.Text = String.Empty;
-            ttbSearchMessage.ShowTrigger1 = false;
-
-            await LoadDataAsync();
-        }
-
-        protected async Task ttbSearchMessage_Trigger2ClickAsync(object sender, EventArgs e)
-        {
-            // 显示清空图标
-            ttbSearchMessage.ShowTrigger1 = true;
-
             await LoadDataAsync();
         }
 

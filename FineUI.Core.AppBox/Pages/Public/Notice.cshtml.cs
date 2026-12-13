@@ -45,7 +45,7 @@ namespace FineUI.Core.AppBox.Pages.Public
 
         private void LoadData()
         {
-            string searchText = ttbSearchTitle.Text?.Trim();
+            string searchText = tbxSearchTitle.Text?.Trim();
             var filtered = NoticeData.GetAll();
             if (!String.IsNullOrEmpty(searchText))
             {
@@ -72,17 +72,8 @@ namespace FineUI.Core.AppBox.Pages.Public
             LoadData();
         }
 
-        protected void ttbSearchTitle_Trigger1Click(object sender, EventArgs e)
+        protected void tbxSearchTitle_Search(object sender, EventArgs e)
         {
-            ttbSearchTitle.Text = String.Empty;
-            ttbSearchTitle.ShowTrigger1 = false;
-            Grid1.PageIndex = 0;
-            LoadData();
-        }
-
-        protected void ttbSearchTitle_Trigger2Click(object sender, EventArgs e)
-        {
-            ttbSearchTitle.ShowTrigger1 = true;
             Grid1.PageIndex = 0;
             LoadData();
         }

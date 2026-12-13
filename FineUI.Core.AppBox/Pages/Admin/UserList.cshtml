@@ -12,9 +12,9 @@
                 <Rows>
                     <f:FormRow ID="FormRow1">
                         <Items>
-                            <f:TwinTriggerBox ID="ttbSearchMessage" ShowLabel="false" EmptyText="在用户名称中搜索" Trigger1Icon="Clear" Trigger2Icon="Search"
-                                ShowTrigger1="false" OnTrigger1Click="ttbSearchMessage_Trigger1Click" OnTrigger2Click="ttbSearchMessage_Trigger2Click">
-                            </f:TwinTriggerBox>
+                            <f:TriggerBox ID="tbxSearchMessage" ShowLabel="false" EmptyText="在用户名称中搜索" TriggerIcon="Search" AutoShowClearIcon="true"
+                                OnClearIconClick="tbxSearchMessage_Search" OnTriggerClick="tbxSearchMessage_Search">
+                            </f:TriggerBox>
                             <f:RadioButtonList ID="rblEnableStatus" OnSelectedIndexChanged="rblEnableStatus_SelectedIndexChanged" Label="启用状态" ColumnNumber="3">
                                 <Items>
                                     <f:RadioItem Text="全部" Selected="true" Value="all"></f:RadioItem>

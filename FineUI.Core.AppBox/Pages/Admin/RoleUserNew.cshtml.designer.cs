@@ -9,7 +9,7 @@ namespace FineUI.Core.AppBox.Pages.Admin
 		protected FineUI.Core.Toolbar Toolbar1;
 		protected FineUI.Core.Button btnClose;
 		protected FineUI.Core.Button btnSaveClose;
-		protected FineUI.Core.TwinTriggerBox ttbSearchMessage;
+		protected FineUI.Core.TriggerBox tbxSearchMessage;
 		protected FineUI.Core.Label labSelectedUsers;
 		protected FineUI.Core.Grid Grid1;
 		protected FineUI.Core.DropDownList ddlGridPageSize;

@@ -6,7 +6,7 @@ namespace FineUI.Core.AppBox.Pages.Admin
 	public partial class OnlineModel
 	{
 		protected FineUI.Core.Panel Panel1;
-		protected FineUI.Core.TwinTriggerBox ttbSearchMessage;
+		protected FineUI.Core.TriggerBox tbxSearchMessage;
 		protected FineUI.Core.Grid Grid1;
 		protected FineUI.Core.DropDownList ddlGridPageSize;
 		protected FineUI.Core.Window Window1;

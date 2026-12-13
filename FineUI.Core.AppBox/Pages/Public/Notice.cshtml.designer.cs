@@ -6,7 +6,7 @@ namespace FineUI.Core.AppBox.Pages.Public
 	public partial class NoticeModel
 	{
 		protected FineUI.Core.Panel Panel1;
-		protected FineUI.Core.TwinTriggerBox ttbSearchTitle;
+		protected FineUI.Core.TriggerBox tbxSearchTitle;
 		protected FineUI.Core.Label labSignedIn;
 		protected FineUI.Core.Grid Grid1;
 		protected FineUI.Core.Window Window1;

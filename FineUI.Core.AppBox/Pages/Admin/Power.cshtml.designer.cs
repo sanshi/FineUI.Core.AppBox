@@ -6,7 +6,7 @@ namespace FineUI.Core.AppBox.Pages.Admin
 	public partial class PowerModel
 	{
 		protected FineUI.Core.Panel Panel1;
-		protected FineUI.Core.TwinTriggerBox ttbSearchMessage;
+		protected FineUI.Core.TriggerBox tbxSearchMessage;
 		protected FineUI.Core.Grid Grid1;
 		protected FineUI.Core.DropDownList ddlGridPageSize;
 		protected FineUI.Core.Toolbar Toolbar1;
