@@ -1,7 +1,7 @@
 {
   "text": "FineUI",
   "primaryLetterCount": 4,
-  "primaryColor": "#1890ff",
+  "primaryColor": "#0066cc",
   "accentColor": "#acd80a",
   "glyphs": {
     "F": ["11111", "10000", "10000", "11110", "10000", "10000", "10000"],
