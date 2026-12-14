@@ -294,11 +294,54 @@ ul.applytrial {
         vertical-align: top;
     }
 
-        #breadcrumb .breadcrumb-icons a {
-            margin-left: 6px;
-            cursor: pointer;
-            opacity: 0.65;
-        }
+    /* 面包屑内使用原生按钮和链接，沿用标题栏工具的主题色与内收底板。 */
+    #breadcrumb .breadcrumb-icons :is(a, button) {
+        position: relative;
+        isolation: isolate;
+        display: inline-block;
+        vertical-align: top;
+        width: 36px;
+        height: 48px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        font: inherit;
+        color: inherit;
+        text-align: center;
+        cursor: pointer;
+        opacity: 0.65;
+    }
+
+    #breadcrumb .breadcrumb-icons :is(a, button):is(:hover, :focus-visible, .f-tool-pressed) {
+        opacity: 1;
+    }
+
+    #breadcrumb .breadcrumb-icons a::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        margin: auto;
+        width: var(--f-tool-size);
+        height: var(--f-tool-size);
+        border-radius: var(--f-tool-radius);
+    }
+
+    #breadcrumb .breadcrumb-icons :is(a, button):hover::before {
+        background-color: var(--f-tool-hover-background-color);
+    }
+
+    #breadcrumb .breadcrumb-icons button.f-tool-pressed {
+        color: var(--f-tool-pressed-text-color);
+    }
+
+    #breadcrumb .breadcrumb-icons button.f-tool-pressed > .f-icon {
+        color: inherit;
+    }
+
+    #breadcrumb .breadcrumb-icons button.f-tool-pressed:hover::before {
+        background-color: var(--f-tool-pressed-hover-background-color);
+    }
 
 
     #breadcrumb .breadcrumb-icons {

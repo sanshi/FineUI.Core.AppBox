@@ -269,6 +269,10 @@ function computeThemeVars(themeName, config) {
 
     // 条件分支
     const conditional = {};
+    // 按下工具仍露出原来的标题栏底色。深色选中行使用的白字，在浅色标题栏上会看不清。
+    conditional['tool-header-pressed-text-color'] = isDarkActiveColor
+        ? 'var(--f-header-text-color)'
+        : 'var(--f-tool-content-pressed-text-color)';
     if (isDark) {
         if (contentBorder && contentBorder.startsWith('#')) {
             conditional['locked-left-shadow'] = `inset 10px 0 8px -8px ${lightness(contentBorder, 15)}`;

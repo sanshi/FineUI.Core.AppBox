@@ -59,6 +59,7 @@
     --f-checkbox-switch-color: #8f8f8f;
 
     /* 条件分支覆盖 */
+    --f-tool-header-pressed-text-color: var(--f-tool-content-pressed-text-color);
     --f-active-checkbox-bg: #ffffff;
     --f-active-checkbox-border: color-mix(in srgb, var(--f-content-text-color) 60%, transparent);
     --f-active-checkbox-checked-bg: #005d51;
