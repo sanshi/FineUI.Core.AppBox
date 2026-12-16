@@ -60,6 +60,10 @@
     --f-primary-bg-dark: #523777;
     --f-primary-bg-hover: #583b7f;
     --f-checkbox-switch-color: #8f8f8f;
+    --f-messagebox-info-button-color: #1057ba;
+    --f-messagebox-success-button-color: #2e6e0f;
+    --f-messagebox-warning-button-color: #80580a;
+    --f-messagebox-error-button-color: #a83334;
 
     /* 条件分支覆盖 */
     --f-messagebox-success-background-color: #f6ffed;
@@ -68,6 +72,7 @@
     --f-messagebox-warning-border-color: #ffe58f;
     --f-messagebox-error-background-color: #fff2f0;
     --f-messagebox-error-border-color: #ffccc7;
+    --f-messagebox-button-base-color: var(--f-content-background-color);
     --f-tool-header-pressed-text-color: var(--f-tool-content-pressed-text-color);
     --f-active-checkbox-bg: #ffffff;
     --f-active-checkbox-border: color-mix(in srgb, var(--f-content-text-color) 60%, transparent);

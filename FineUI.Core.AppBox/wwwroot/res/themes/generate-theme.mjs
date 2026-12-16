@@ -107,6 +107,48 @@ function hslToRgb(h, s, l) {
     return { r: r * 255, g: g * 255, b: b * 255 };
 }
 
+/** 比较两种颜色在屏幕上的明暗，避免把饱和的黄色图标直接用作浅底按钮的小号文字。 */
+function relativeLuminance({ r, g, b }) {
+    function linear(value) {
+        const channel = value / 255;
+        if (channel <= 0.04045) {
+            return channel / 12.92;
+        }
+        return ((channel + 0.055) / 1.055) ** 2.4;
+    }
+
+    return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+}
+
+/**
+ * 保留图标的色相，只调整到按钮文字足够清晰。比如黄色警告在浅底上用深琥珀色，在深底上可以继续用黄色。
+ * 以消息底色为基准，目标对比度为 6，给悬停和聚焦时加深的底色留出余量。
+ */
+function messageButtonColor(icon, background) {
+    // 例如 var(--brand-color) 要到浏览器才能取值，此时沿用基础样式中的混色规则。
+    const hex = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
+    if (!hex.test(icon) || !hex.test(background)) {
+        return 'initial';
+    }
+
+    const source = hexToRgb(icon);
+    const surface = relativeLuminance(hexToRgb(background));
+    // 对中间亮度的自定义底色，向最终对比度更高的一端调整。
+    const blackContrast = (surface + 0.05) / 0.05;
+    const whiteContrast = 1.05 / (surface + 0.05);
+    const target = blackContrast > whiteContrast ? 0 : 255;
+    for (let step = 0; step < 100; step++) {
+        const mix = channel => Math.round(channel + (target - channel) * step / 100);
+        const color = { r: mix(source.r), g: mix(source.g), b: mix(source.b) };
+        const text = relativeLuminance(color);
+        const contrast = (Math.max(surface, text) + 0.05) / (Math.min(surface, text) + 0.05);
+        if (contrast >= 6) {
+            return rgbToHex(color.r, color.g, color.b);
+        }
+    }
+    return rgbToHex(target, target, target);
+}
+
 function grayscale(hexColor) {
     const { h, s, l } = rgbToHsl(hexToRgb(hexColor));
     const rgb = hslToRgb(h, 0, l);
@@ -282,6 +324,20 @@ function computeThemeVars(themeName, config) {
     conditional['messagebox-warning-border-color'] = isDark ? '#6e4f14' : '#ffe58f';
     conditional['messagebox-error-background-color'] = isDark ? '#301719' : '#fff2f0';
     conditional['messagebox-error-border-color'] = isDark ? '#702e32' : '#ffccc7';
+
+    // 深色主题的面板可能是纯黑色，主按钮略提亮，避免和取消按钮看起来一样。
+    conditional['messagebox-button-base-color'] = isDark
+        ? 'var(--f-content-bg-darken-10)'
+        : 'var(--f-content-background-color)';
+
+    // 信息和询问共用主题配置，其余三种图标跨主题固定。生成时取色，切换主题无需重新打开消息框。
+    precomputed['messagebox-info-button-color'] = messageButtonColor(
+        derived['messagebox-info-color'], derived['messagebox-info-background-color']
+    );
+    precomputed['messagebox-success-button-color'] = messageButtonColor('#52c41a', conditional['messagebox-success-background-color']);
+    precomputed['messagebox-warning-button-color'] = messageButtonColor('#faad14', conditional['messagebox-warning-background-color']);
+    precomputed['messagebox-error-button-color'] = messageButtonColor('#ff4d4f', conditional['messagebox-error-background-color']);
+
     // 按下工具仍露出原来的标题栏底色。深色选中行使用的白字，在浅色标题栏上会看不清。
     conditional['tool-header-pressed-text-color'] = isDarkActiveColor
         ? 'var(--f-header-text-color)'
