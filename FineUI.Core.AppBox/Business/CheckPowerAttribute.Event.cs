@@ -2,6 +2,8 @@ using System;
 using System.Threading.Tasks;
 using FineUI.Core;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 namespace FineUI.Core.AppBox
 {
@@ -15,6 +17,15 @@ namespace FineUI.Core.AppBox
             bool allowed = context.User.Identity?.IsAuthenticated == true
                 && PageBase.CheckPower(context, Name);
             return Task.FromResult(allowed);
+        }
+
+        public override Task<ClientCommand> OnAuthorizationFailedAsync(EventAuthorizationFailedContext context)
+        {
+            // 单条和批量删除共用权限，记录被拒绝的实际入口。浏览器仍只看到统一的无权提示。
+            var logger = context.HttpContext.RequestServices.GetRequiredService<ILogger<CheckPowerAttribute>>();
+            logger.LogWarning("拒绝操作，权限 {Power}，事件 {Page}.{Method}",
+                Name, context.PageType.Name, context.HandlerMethod.Name);
+            return base.OnAuthorizationFailedAsync(context);
         }
     }
 }
