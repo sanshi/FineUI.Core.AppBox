@@ -1,0 +1,79 @@
+@page
+@{
+    // 页面权限检查会跳到这里。独立返回 403，避免在错误页重新加载后台布局和业务控件。
+    Layout = null;
+    Response.StatusCode = Microsoft.AspNetCore.Http.StatusCodes.Status403Forbidden;
+}
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>403 · 无权访问此页面</title>
+        <style>
+            body {
+                margin: 0;
+                min-height: 100vh;
+                display: grid;
+                place-items: center;
+                font: 16px/1.6 system-ui, "Microsoft YaHei", sans-serif;
+                color: #203438;
+                background: #fff;
+            }
+
+            main {
+                padding: 24px;
+                text-align: center;
+            }
+
+            .status {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                color: #966000;
+                font-weight: 600;
+                letter-spacing: 1px;
+            }
+
+            h1 {
+                margin: 12px 0 4px;
+                font-size: 24px;
+            }
+
+            p {
+                margin: 0 0 24px;
+                color: #516367;
+            }
+
+            a {
+                display: inline-block;
+                padding: 8px 24px;
+                border-radius: 5px;
+                background: #00796b;
+                color: white;
+                text-decoration: none;
+            }
+
+            a:hover {
+                background: #006257;
+            }
+        </style>
+    </head>
+
+    <body>
+        <main>
+            <div class="status">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="4" y="10" width="16" height="12" rx="3" />
+                    <path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v4" />
+                </svg>
+                HTTP 403
+            </div>
+            <h1>您无权访问此页面！</h1>
+            <p>如需访问，请联系系统管理员申请权限。</p>
+            <a target="_top" href="~/">返回首页</a>
+        </main>
+    </body>
+
+</html>

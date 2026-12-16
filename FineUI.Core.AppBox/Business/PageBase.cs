@@ -91,7 +91,7 @@ namespace FineUI.Core.AppBox
         /// </remarks>
         private static long _permissionVersion = 1;
 
-        public static readonly string CHECK_POWER_FAIL_PAGE_MESSAGE = "您无权访问此页面！";
+        public static readonly string CHECK_POWER_FAIL_PAGE_MESSAGE = "您已无权访问此页面，请联系管理员。";
         public static readonly string CHECK_POWER_FAIL_ACTION_MESSAGE = "您无权进行此操作！";
 
         #endregion
@@ -369,15 +369,24 @@ namespace FineUI.Core.AppBox
                 return true;
             }
 
-            FineUI.Core.PageContext.AbortPage(CHECK_POWER_FAIL_ACTION_MESSAGE, MessageBoxIcon.Warning);
+            string message = GetPowerDeniedMessage(powerName);
+            FineUI.Core.PageContext.AbortPostback(ClientCommand.Notify(message, MessageBoxIcon.Warning));
             return false;
         }
 
-        /// <summary>
-        /// 获取当前登录用户拥有的全部权限列表
-        /// </summary>
-        /// <param name="roleIDs"></param>
-        /// <returns></returns>
+        // 仅在拒绝操作时读取权限标题。权限已删除时仍给出普通提示，不把内部权限码发给用户。
+        internal static string GetPowerDeniedMessage(string powerName)
+        {
+            string title = GetDbConnection().Powers
+                .Where(power => power.Name == powerName)
+                .Select(power => power.Title)
+                .FirstOrDefault();
+            return string.IsNullOrWhiteSpace(title)
+                ? CHECK_POWER_FAIL_ACTION_MESSAGE
+                : $"您没有“{title}”的权限。";
+        }
+
+        /// <summary>获取当前登录用户拥有的全部权限列表。</summary>
         protected List<string> GetRolePowerNames()
         {
             return GetRolePowerNames(HttpContext);
@@ -388,8 +397,8 @@ namespace FineUI.Core.AppBox
         /// </summary>
         public static void CheckPowerFailWithPage(HttpContext context)
         {
-            string PageTemplate = "<!DOCTYPE html><html><head><meta http-equiv=\"Content-Type\" content=\"text/html;charset=utf-8\"/><head><body>{0}</body></html>";
-            context.Response.WriteAsync(String.Format(PageTemplate, CHECK_POWER_FAIL_PAGE_MESSAGE));
+            // 例如部署在 /appbox 下时，应跳到 /appbox/AccessDenied。
+            context.Response.Redirect(context.Request.PathBase + "/AccessDenied");
         }
 
         /// <summary>

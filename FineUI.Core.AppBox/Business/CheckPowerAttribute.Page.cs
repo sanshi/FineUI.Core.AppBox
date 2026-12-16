@@ -43,21 +43,21 @@ namespace FineUI.Core.AppBox
                 return;
             }
 
-            if (httpContext.Request.Method == "GET")
+            var method = httpContext.Request.Method;
+            if (HttpMethods.IsGet(method))
             {
-                PageBase.CheckPowerFailWithPage(httpContext);
-
-                context.Result = new EmptyResult();
+                context.Result = new LocalRedirectResult("~/AccessDenied");
             }
-            else if (httpContext.Request.Method == "POST")
+            else if (HttpMethods.IsPost(method) && UIHelper.IsFineUIAjaxPostBack())
             {
-                PageBase.CheckPowerFailWithAlert();
-
-                context.Result = UIHelper.Result();
+                // 页面打开后被撤权，回发在加载业务数据前就被拒绝。只提示权限变化，不再显示表单校验信息。
+                PageContext.Execute(ClientCommand.Notify(PageBase.CHECK_POWER_FAIL_PAGE_MESSAGE, MessageBoxIcon.Warning));
+                context.Result = UIHelper.Result(checkModelState: false);
             }
             else
             {
-                context.Result = new EmptyResult();
+                // 普通表单提交等请求不会执行 FineUI 客户端命令。
+                context.Result = new StatusCodeResult(StatusCodes.Status403Forbidden);
             }
         }
     }
