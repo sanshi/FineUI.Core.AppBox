@@ -182,6 +182,11 @@ function computeThemeVars(themeName, config) {
     // 派生变量
     const derived = {};
 
+    // 信息和询问共用配色。主题可按面板色调独立调整，不受主按钮颜色影响。
+    derived['messagebox-info-color'] = c['messagebox-info-color'] || (isDark ? '#78bfdc' : '#1677ff');
+    derived['messagebox-info-background-color'] = c['messagebox-info-background-color'] || (isDark ? '#1b252c' : '#e6f4ff');
+    derived['messagebox-info-border-color'] = c['messagebox-info-border-color'] || (isDark ? '#405462' : '#91caff');
+
     derived['primary-background-color'] = c['primary-background-color'] || coreColors['active-background-color'];
     derived['primary-text-color'] = c['primary-text-color'] || coreColors['active-text-color'];
     derived['tabstrip-inkbar-color'] = c['tabstrip-inkbar-color'] || derived['primary-background-color'];
@@ -269,6 +274,14 @@ function computeThemeVars(themeName, config) {
 
     // 条件分支
     const conditional = {};
+
+    // 图标跨主题保持一致，底色和边框按明暗分开。浅色也明确输出，旧主题才需要按原底色混色。
+    conditional['messagebox-success-background-color'] = isDark ? '#152717' : '#f6ffed';
+    conditional['messagebox-success-border-color'] = isDark ? '#315522' : '#b7eb8f';
+    conditional['messagebox-warning-background-color'] = isDark ? '#30230d' : '#fffbe6';
+    conditional['messagebox-warning-border-color'] = isDark ? '#6e4f14' : '#ffe58f';
+    conditional['messagebox-error-background-color'] = isDark ? '#301719' : '#fff2f0';
+    conditional['messagebox-error-border-color'] = isDark ? '#702e32' : '#ffccc7';
     // 按下工具仍露出原来的标题栏底色。深色选中行使用的白字，在浅色标题栏上会看不清。
     conditional['tool-header-pressed-text-color'] = isDarkActiveColor
         ? 'var(--f-header-text-color)'
@@ -352,6 +365,7 @@ function generateThemeVarsCss(themeData) {
     lines.push('');
     lines.push('    /* 派生变量 */');
     const derivedOrder = [
+        'messagebox-info-color', 'messagebox-info-background-color', 'messagebox-info-border-color',
         'primary-background-color', 'primary-text-color', 'tabstrip-inkbar-color',
         'focus-shadow-alpha', 'focus-shadow-percent',
         'header-hover-border-color', 'header-hover-background-color', 'header-hover-text-color',

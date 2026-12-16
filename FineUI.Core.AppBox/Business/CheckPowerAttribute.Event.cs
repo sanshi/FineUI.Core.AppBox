@@ -21,13 +21,13 @@ namespace FineUI.Core.AppBox
 
         public override Task<ClientCommand> OnAuthorizationFailedAsync(EventAuthorizationFailedContext context)
         {
-            // 日志区分单条和批量删除等事件入口，通知只显示用户能看懂的权限标题。
+            // 日志区分单条和批量删除等事件入口，弹框只显示用户能看懂的权限标题。
             var logger = context.HttpContext.RequestServices.GetRequiredService<ILogger<CheckPowerAttribute>>();
             logger.LogWarning("拒绝操作，权限 {Power}，事件 {Page}.{Method}",
                 Name, context.PageType.Name, context.HandlerMethod.Name);
 
             string message = PageBase.GetPowerDeniedMessage(Name);
-            return Task.FromResult(ClientCommand.Notify(message, MessageBoxIcon.Warning));
+            return Task.FromResult(ClientCommand.Alert(message, MessageBoxIcon.Error));
         }
     }
 }
