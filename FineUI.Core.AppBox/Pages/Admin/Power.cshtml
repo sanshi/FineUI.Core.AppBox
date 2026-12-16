@@ -22,18 +22,18 @@
             </f:Form>
             <f:Grid ID="Grid1" BoxFlex="1" ShowBorder="true" ShowBorderShadow="true" ShowHeader="false" EnableCheckBoxSelect="false" DataIDField="ID"
                 DataTextField="Name" AllowSorting="true" SortField="GroupName" SortDirection="DESC" OnSort="Grid1_Sort" AllowPaging="true"
-                IsDatabasePaging="true" OnPageIndexChanged="Grid1_PageIndexChanged" OnRowCommand="Grid1_RowCommand">
+                IsDatabasePaging="true" OnPageIndexChanged="Grid1_PageIndexChanged">
                 <Columns>
                     <f:RowNumberField EnablePagingNumber="true"></f:RowNumberField>
                     <f:RenderField For="Powers.First().GroupName" QuickSortField="true" Width="120"></f:RenderField>
                     <f:RenderField For="Powers.First().Name" QuickSortField="true" Width="180"></f:RenderField>
                     <f:RenderField For="Powers.First().Title" QuickSortField="true" Width="180"></f:RenderField>
                     <f:RenderField For="Powers.First().Remark" QuickSortField="true" ExpandUnusedSpace="true"></f:RenderField>
-                    <f:RenderField EnableColumnHide="false" EnableHeaderMenu="false" Width="100">
+                    <f:RenderField ColumnID="Actions" EnableColumnHide="false" EnableHeaderMenu="false" Width="100">
                         <Commands>
                             <f:Command CommandName="Edit" Icon="Pencil" ToolTip="编辑" WindowID="Window1" WindowTitle="编辑"
                                 WindowIFrameUrlFormatString="@Url.Content("~/Admin/PowerEdit?id={0}")" _WindowIFrameUrlFields="ID" />
-                            <f:Command CommandName="Delete" Icon="Delete" ToolTip="删除" CssClass="mybtn3" ConfirmText="确定删除此记录？" ConfirmTarget="Top" />
+                            <f:Command CommandName="Delete" OnClick="Grid1_Delete" Icon="Delete" ToolTip="删除" CssClass="mybtn3" ConfirmText="确定删除此记录？" ConfirmTarget="Top" />
                         </Commands>
                     </f:RenderField>
                 </Columns>

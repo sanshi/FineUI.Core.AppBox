@@ -12,7 +12,7 @@ using Newtonsoft.Json.Linq;
 
 namespace FineUI.Core.AppBox.Pages.Admin
 {
-    [CheckPower(Name = "CoreMenuView")]
+    [CheckPower("CoreMenuView")]
     public partial class MenuModel : AdminPageBase
     {
         #region Fields
@@ -73,38 +73,29 @@ namespace FineUI.Core.AppBox.Pages.Admin
         #endregion
 
 
-        #region Grid1_RowCommand
+        #region Grid1_Delete
 
-        protected async Task Grid1_RowCommandAsync(object sender, GridRowCommandEventArgs e)
+        [CheckPower("CoreMenuDelete")]
+        protected async Task Grid1_DeleteAsync(object sender, GridRowCommandEventArgs e)
         {
-            if (e.CommandName == "Delete")
+            // 删除行
+            var rowID = Convert.ToInt32(e.RowID);
+
+            int childCount = await DB.Menus.Where(m => m.Parent.ID == rowID).CountAsync();
+            if (childCount > 0)
             {
-                // 删除行
-                var rowID = Convert.ToInt32(e.RowID);
-
-                // 在操作之前进行权限检查
-                if (!CheckPower("CoreMenuDelete"))
-                {
-                    CheckPowerFailWithAlert();
-                    return;
-                }
-
-                int childCount = await DB.Menus.Where(m => m.Parent.ID == rowID).CountAsync();
-                if (childCount > 0)
-                {
-                    Alert.ShowInTop("删除失败！请先删除子菜单！");
-                    return;
-                }
-
-
-                var menu = await DB.Menus.Where(m => m.ID == rowID).FirstOrDefaultAsync();
-                DB.Menus.Remove(menu);
-
-                await DB.SaveChangesAsync();
-
-
-                await LoadDataAsync();
+                Alert.ShowInTop("删除失败！请先删除子菜单！");
+                return;
             }
+
+
+            var menu = await DB.Menus.Where(m => m.ID == rowID).FirstOrDefaultAsync();
+            DB.Menus.Remove(menu);
+
+            await DB.SaveChangesAsync();
+
+
+            await LoadDataAsync();
         }
 
         #endregion

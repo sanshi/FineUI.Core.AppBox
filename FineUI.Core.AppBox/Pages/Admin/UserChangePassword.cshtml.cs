@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FineUI.Core.AppBox.Pages.Admin
 {
-    [CheckPower(Name = "CoreUserChangePassword")]
+    [CheckPower("CoreUserChangePassword")]
     public partial class UserChangePasswordModel : AdminPageBase
     {
         #region Fields

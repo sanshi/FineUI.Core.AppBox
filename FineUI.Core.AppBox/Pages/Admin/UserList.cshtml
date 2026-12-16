@@ -28,7 +28,7 @@
             </f:Form>
             <f:Grid ID="Grid1" BoxFlex="1" ShowBorder="true" ShowBorderShadow="true" ShowHeader="false" EnableCheckBoxSelect="true" DataIDField="ID"
                 DataTextField="Name" AllowSorting="true" SortField="Name" SortDirection="DESC" OnSort="Grid1_Sort" AllowPaging="true" IsDatabasePaging="true"
-                OnPageIndexChanged="Grid1_PageIndexChanged" OnRowCommand="Grid1_RowCommand">
+                OnPageIndexChanged="Grid1_PageIndexChanged">
                 <Columns>
                     <f:RowNumberField EnablePagingNumber="true"></f:RowNumberField>
                     <f:RenderField For="Users.First().Name" QuickSortField="true" Width="100"></f:RenderField>
@@ -37,7 +37,7 @@
                     <f:RenderField For="Users.First().Gender" QuickSortField="true" Width="80" />
                     <f:RenderField For="Users.First().Email" QuickSortField="true" Width="180" />
                     <f:RenderField For="Users.First().Remark" ExpandUnusedSpace="true" />
-                    <f:RenderField EnableColumnHide="false" EnableHeaderMenu="false" Width="150">
+                    <f:RenderField ColumnID="Actions" EnableColumnHide="false" EnableHeaderMenu="false" Width="150">
                         <Commands>
                             <f:Command CommandName="View" Icon="Information" ToolTip="查看用户信息" WindowID="Window1" WindowTitle="查看用户信息"
                                 WindowIFrameUrlFormatString="@Url.Content("~/Admin/UserView?id={0}")" _WindowIFrameUrlFields="ID" />
@@ -45,7 +45,7 @@
                                 WindowIFrameUrlFormatString="@Url.Content("~/Admin/UserChangePassword?id={0}")" _WindowIFrameUrlFields="ID" />
                             <f:Command CommandName="Edit" Icon="Pencil" ToolTip="编辑" WindowID="Window1" WindowTitle="编辑"
                                 WindowIFrameUrlFormatString="@Url.Content("~/Admin/UserEdit?id={0}")" _WindowIFrameUrlFields="ID" />
-                            <f:Command CommandName="Delete" Icon="Delete" ToolTip="删除" CssClass="mybtn3" ConfirmText="确定删除此记录？" ConfirmTarget="Top" />
+                            <f:Command CommandName="Delete" OnClick="Grid1_Delete" Icon="Delete" ToolTip="删除" CssClass="mybtn3" ConfirmText="确定删除此记录？" ConfirmTarget="Top" />
                         </Commands>
                     </f:RenderField>
                 </Columns>

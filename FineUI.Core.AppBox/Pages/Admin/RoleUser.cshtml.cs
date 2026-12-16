@@ -11,7 +11,7 @@ using Newtonsoft.Json.Linq;
 
 namespace FineUI.Core.AppBox.Pages.Admin
 {
-    [CheckPower(Name = "CoreRoleUserView")]
+    [CheckPower("CoreRoleUserView")]
     public partial class RoleUserModel : AdminPageBase
     {
         #region Fields
@@ -163,21 +163,16 @@ namespace FineUI.Core.AppBox.Pages.Admin
 
         #endregion
 
-        #region Page_CustomEvent
+        #region 自定义回发
 
-        protected async Task Page_CustomEventAsync(object sender, CustomEventArgs e)
+        [CheckPower("CoreRoleUserDelete")]
+        protected async Task Grid2_DeleteRowsAsync(object sender, CustomEventArgs e)
         {
-            var eventName = e.EventName;
             var eventArguments = e.EventArgumentsAsJObject;
+            // 删除某些行
+            var rowIDs = eventArguments.Value<JArray>("rowIDs").ToObject<int[]>();
 
-            if (eventName == "Grid2_DeleteRows")
-            {
-                // 删除某些行
-                var rowIDs = eventArguments.Value<JArray>("rowIDs").ToObject<int[]>();
-
-                await DeleteRowsAsync(rowIDs);
-            }
-
+            await DeleteRowsAsync(rowIDs);
         }
 
         private async Task DeleteRowsAsync(int[] rowIDs)
@@ -189,13 +184,6 @@ namespace FineUI.Core.AppBox.Pages.Admin
 			}
 			var roleID = Convert.ToInt32(Grid1.SelectedRowID);
 
-
-			// 在操作之前进行权限检查
-			if (!CheckPower("CoreRoleUserDelete"))
-            {
-                CheckPowerFailWithAlert();
-                return;
-            }
 
             Role role = DB.Roles
                 .Include(r => r.Users)
@@ -215,17 +203,15 @@ namespace FineUI.Core.AppBox.Pages.Admin
 
         #endregion
 
-        #region Grid2_RowCommand
+        #region Grid2_Delete
 
-        protected async Task Grid2_RowCommandAsync(object sender, GridRowCommandEventArgs e)
+        [CheckPower("CoreRoleUserDelete")]
+        protected async Task Grid2_DeleteAsync(object sender, GridRowCommandEventArgs e)
         {
-            if (e.CommandName == "Delete")
-            {
-                // 删除行
-                var rowID = Convert.ToInt32(e.RowID);
+            // 删除行
+            var rowID = Convert.ToInt32(e.RowID);
 
-                await DeleteRowsAsync(new int[] { rowID });
-            }
+            await DeleteRowsAsync(new int[] { rowID });
         }
 
         #endregion

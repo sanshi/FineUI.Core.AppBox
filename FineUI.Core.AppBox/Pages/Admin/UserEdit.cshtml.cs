@@ -14,7 +14,7 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace FineUI.Core.AppBox.Pages.Admin
 {
-    [CheckPower(Name = "CoreUserEdit")]
+    [CheckPower("CoreUserEdit")]
     public partial class UserEditModel : AdminPageBase
     {
         #region Fields

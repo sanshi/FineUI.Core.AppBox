@@ -13,7 +13,7 @@ using Newtonsoft.Json.Linq;
 
 namespace FineUI.Core.AppBox.Pages.Admin
 {
-    [CheckPower(Name = "CoreRoleView")]
+    [CheckPower("CoreRoleView")]
     public partial class RoleModel : AdminPageBase
     {
         #region Fields
@@ -107,40 +107,31 @@ namespace FineUI.Core.AppBox.Pages.Admin
         #endregion
 
 
-        #region Grid1_RowCommand
+        #region Grid1_Delete
 
-        protected async Task Grid1_RowCommandAsync(object sender, GridRowCommandEventArgs e)
+        [CheckPower("CoreRoleDelete")]
+        protected async Task Grid1_DeleteAsync(object sender, GridRowCommandEventArgs e)
         {
-            if (e.CommandName == "Delete")
+            // 删除行
+            var rowID = Convert.ToInt32(e.RowID);
+
+            int userCount = await DB.Users.Where(u => u.Roles.Any(r => r.ID == rowID)).CountAsync();
+            if (userCount > 0)
             {
-                // 删除行
-                var rowID = Convert.ToInt32(e.RowID);
-
-                // 在操作之前进行权限检查
-                if (!CheckPower("CoreRoleDelete"))
-                {
-                    CheckPowerFailWithAlert();
-                    return;
-                }
-
-                int userCount = await DB.Users.Where(u => u.Roles.Any(r => r.ID == rowID)).CountAsync();
-                if (userCount > 0)
-                {
-                    Alert.ShowInTop("删除失败！需要先清空属于此角色的用户！");
-                    return;
-                }
-
-                // 执行数据库操作
-                var Role = await DB.Roles.Where(m => m.ID == rowID).FirstOrDefaultAsync();
-                DB.Roles.Remove(Role);
-
-                await DB.SaveChangesAsync();
-
-                // 角色没了，其成员的权限视图变了
-                InvalidatePermissionCaches();
-
-                await LoadDataAsync();
+                Alert.ShowInTop("删除失败！需要先清空属于此角色的用户！");
+                return;
             }
+
+            // 执行数据库操作
+            var Role = await DB.Roles.Where(m => m.ID == rowID).FirstOrDefaultAsync();
+            DB.Roles.Remove(Role);
+
+            await DB.SaveChangesAsync();
+
+            // 角色没了，其成员的权限视图变了
+            InvalidatePermissionCaches();
+
+            await LoadDataAsync();
         }
 
         #endregion

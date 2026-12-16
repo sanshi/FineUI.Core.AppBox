@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FineUI.Core.AppBox.Pages.Admin
 {
-    [CheckPower(Name = "CoreUserView")]
+    [CheckPower("CoreUserView")]
     public partial class UserViewModel : AdminPageBase
     {
         #region Fields

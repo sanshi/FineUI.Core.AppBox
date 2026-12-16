@@ -12,7 +12,7 @@ using Newtonsoft.Json.Linq;
 
 namespace FineUI.Core.AppBox.Pages.Admin
 {
-    [CheckPower(Name = "CoreDeptView")]
+    [CheckPower("CoreDeptView")]
     public partial class DeptModel : AdminPageBase
     {
         #region Fields
@@ -66,44 +66,34 @@ namespace FineUI.Core.AppBox.Pages.Admin
         #endregion
 
 
-        #region Grid1_RowCommand
+        #region Grid1_Delete
 
-        protected async Task Grid1_RowCommandAsync(object sender, GridRowCommandEventArgs e)
+        [CheckPower("CoreDeptDelete")]
+        protected async Task Grid1_DeleteAsync(object sender, GridRowCommandEventArgs e)
         {
-            if (e.CommandName == "Delete")
+            // 删除行
+            var rowID = Convert.ToInt32(e.RowID);
+
+            int userCount = await DB.Users.Where(u => u.DeptID == rowID).CountAsync();
+            if (userCount > 0)
             {
-                // 删除行
-                var rowID = Convert.ToInt32(e.RowID);
-
-                // 在操作之前进行权限检查
-                if (!CheckPower("CoreDeptDelete"))
-                {
-                    CheckPowerFailWithAlert();
-                    return;
-                }
-
-                int userCount = await DB.Users.Where(u => u.DeptID == rowID).CountAsync();
-                if (userCount > 0)
-                {
-                    Alert.ShowInTop("删除失败！需要先清空属于此部门的用户！");
-                    return;
-                }
-
-                int childCount = await DB.Depts.Where(d => d.Parent.ID == rowID).CountAsync();
-                if (childCount > 0)
-                {
-                    Alert.ShowInTop("删除失败！请先删除子部门！");
-                    return;
-                }
-
-                var dept = await DB.Depts.Where(d => d.ID == rowID).FirstOrDefaultAsync();
-                DB.Depts.Remove(dept);
-                await DB.SaveChangesAsync();
-
-
-                await LoadDataAsync();
-				
+                Alert.ShowInTop("删除失败！需要先清空属于此部门的用户！");
+                return;
             }
+
+            int childCount = await DB.Depts.Where(d => d.Parent.ID == rowID).CountAsync();
+            if (childCount > 0)
+            {
+                Alert.ShowInTop("删除失败！请先删除子部门！");
+                return;
+            }
+
+            var dept = await DB.Depts.Where(d => d.ID == rowID).FirstOrDefaultAsync();
+            DB.Depts.Remove(dept);
+            await DB.SaveChangesAsync();
+
+
+            await LoadDataAsync();
         }
 
         #endregion

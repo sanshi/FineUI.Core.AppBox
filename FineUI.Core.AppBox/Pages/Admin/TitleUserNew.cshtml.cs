@@ -14,7 +14,7 @@ using Newtonsoft.Json.Linq;
 
 namespace FineUI.Core.AppBox.Pages.Admin
 {
-    [CheckPower(Name = "CoreTitleUserNew")]
+    [CheckPower("CoreTitleUserNew")]
     public partial class TitleUserNewModel : AdminPageBase
     {
         #region Fields

@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace FineUI.Core.AppBox.Pages.Admin
 {
-    [CheckPower(Name = "CoreDeptEdit")]
+    [CheckPower("CoreDeptEdit")]
     public partial class DeptEditModel : AdminPageBase
     {
         #region Fields

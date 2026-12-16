@@ -13,7 +13,7 @@ using System.Transactions;
 
 namespace FineUI.Core.AppBox.Pages.Admin
 {
-    [CheckPower(Name = "CoreUserNew")]
+    [CheckPower("CoreUserNew")]
     public partial class UserNewModel : AdminPageBase
     {
         #region Fields

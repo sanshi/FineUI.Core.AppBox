@@ -9,14 +9,32 @@ using Microsoft.AspNetCore.Mvc.Filters;
 namespace FineUI.Core.AppBox
 {
     /// <summary>
-    /// 页面级权限验证过滤器：把权限名标在页面模型类上，未通过则不执行页面处理器。
+    /// 类上的权限控制页面访问，回发事件上的权限控制具体操作。
     ///
     /// 实现的是页面过滤器（IAsyncPageFilter）而不是结果过滤器：结果过滤器在处理器方法之后才运行，
     /// 那时数据早已查过、写操作也已发生，只是把输出换掉——等于没拦住。
     /// </summary>
-    // 全限定 System.Attribute：FineUI.Core 命名空间下也有一个 Attribute 类型，直接写会歧义
-    public class CheckPowerAttribute : System.Attribute, IAsyncPageFilter, IOrderedFilter
+    [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method, AllowMultiple = false, Inherited = true)]
+    public class CheckPowerAttribute : RazorFormsEventAuthorizeAttribute, IAsyncPageFilter, IOrderedFilter
     {
+        public CheckPowerAttribute()
+        {
+        }
+
+        public CheckPowerAttribute(string name)
+        {
+            Name = name;
+        }
+
+        /// <summary>事件执行前检查当前账号。操作权限不能沿用页面对空名称的兼容规则。</summary>
+        public override Task<bool> AuthorizeAsync(HttpContext context)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(Name);
+            bool allowed = context.User.Identity?.IsAuthenticated == true
+                && PageBase.CheckPower(context, Name);
+            return Task.FromResult(allowed);
+        }
+
         /// <summary>
         /// 权限名称
         /// </summary>

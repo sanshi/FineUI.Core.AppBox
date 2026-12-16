@@ -11,7 +11,7 @@ using Newtonsoft.Json.Linq;
 
 namespace FineUI.Core.AppBox.Pages.Admin
 {
-    [CheckPower(Name = "CoreConfigView")]
+    [CheckPower("CoreConfigView")]
     public partial class ConfigModel : AdminPageBase
     {
         #region Fields
@@ -46,15 +46,9 @@ namespace FineUI.Core.AppBox.Pages.Admin
 
         #region Events
 
+        [CheckPower("CoreConfigEdit")]
         protected async Task btnSave_ClickAsync(object sender, EventArgs e)
         {
-            // 在操作之前进行权限检查
-            if (!CheckPower("CoreConfigEdit"))
-            {
-                CheckPowerFailWithAlert();
-                return;
-            }
-
             try
             {
                 JArray.Parse(tbxHelpList.Text.Trim());

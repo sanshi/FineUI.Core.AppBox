@@ -360,6 +360,19 @@ namespace FineUI.Core.AppBox
             return CheckPower(HttpContext, powerName);
         }
 
+        /// <summary>检查回发内的业务分支。返回 false 时已登记中止提示，调用方须立即退出。</summary>
+        protected bool CheckPowerOrAbort(string powerName)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(powerName);
+            if (User.Identity?.IsAuthenticated == true && CheckPower(powerName))
+            {
+                return true;
+            }
+
+            FineUI.Core.PageContext.AbortPage(CHECK_POWER_FAIL_ACTION_MESSAGE, MessageBoxIcon.Warning);
+            return false;
+        }
+
         /// <summary>
         /// 获取当前登录用户拥有的全部权限列表
         /// </summary>

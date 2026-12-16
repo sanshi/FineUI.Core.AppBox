@@ -15,7 +15,7 @@ using System.Web;
 
 namespace FineUI.Core.AppBox.Pages.Admin
 {
-    [CheckPower(Name = "CoreUserView")]
+    [CheckPower("CoreUserView")]
     public partial class UserListModel : AdminPageBase
     {
         #region Fields
@@ -131,55 +131,41 @@ namespace FineUI.Core.AppBox.Pages.Admin
 
         #endregion
 
-        #region Page_CustomEvent
+        #region 自定义回发
 
-        protected async Task Page_CustomEventAsync(object sender, CustomEventArgs e)
+        [CheckPower("CoreUserDelete")]
+        protected async Task Grid1_DeleteRowsAsync(object sender, CustomEventArgs e)
         {
-            var eventName = e.EventName;
             var eventArguments = e.EventArgumentsAsJObject;
+            // 删除某些行
+            var rowIDs = eventArguments.Value<JArray>("rowIDs").ToObject<int[]>();
 
-            if (eventName == "Grid1_DeleteRows")
+            await DeleteRowsAsync(rowIDs);
+        }
+
+        [CheckPower("CoreUserEdit")]
+        protected async Task Grid1_EnableRowsAsync(object sender, CustomEventArgs e)
+        {
+            var eventArguments = e.EventArgumentsAsJObject;
+            // 禁用启用某些行
+            var rowIDs = eventArguments.Value<JArray>("rowIDs").ToObject<int[]>();
+            var enabled = eventArguments.Value<string>("action") == "enable" ? true : false;
+
+            // 列表里看不到 admin，但回传的主键不可信：超级管理员不能被禁用
+            if (await DB.Users.AnyAsync(u => rowIDs.Contains(u.ID) && u.Name == "admin"))
             {
-                // 删除某些行
-                var rowIDs = eventArguments.Value<JArray>("rowIDs").ToObject<int[]>();
-
-                await DeleteRowsAsync(rowIDs);
+                Alert.ShowInTop("不能修改超级管理员（admin）的启用状态！");
+                return;
             }
-            else if (eventName == "Grid1_EnableRows")
-            {
-                // 禁用启用某些行
-                var rowIDs = eventArguments.Value<JArray>("rowIDs").ToObject<int[]>();
-                var enabled = eventArguments.Value<string>("action") == "enable" ? true : false;
 
-                if (!CheckPower("CoreUserEdit"))
-                {
-                    CheckPowerFailWithAlert();
-                    return;
-                }
+            DB.Users.Where(u => rowIDs.Contains(u.ID)).ToList().ForEach(u => u.Enabled = enabled);
+            await DB.SaveChangesAsync();
 
-                // 列表里看不到 admin，但回传的主键不可信：超级管理员不能被禁用
-                if (await DB.Users.AnyAsync(u => rowIDs.Contains(u.ID) && u.Name == "admin"))
-                {
-                    Alert.ShowInTop("不能修改超级管理员（admin）的启用状态！");
-                    return;
-                }
-
-                DB.Users.Where(u => rowIDs.Contains(u.ID)).ToList().ForEach(u => u.Enabled = enabled);
-                await DB.SaveChangesAsync();
-
-                await LoadDataAsync();
-            }
+            await LoadDataAsync();
         }
 
         private async Task DeleteRowsAsync(int[] rowIDs)
         {
-            if (!CheckPower("CoreUserDelete"))
-            {
-                CheckPowerFailWithAlert();
-                return;
-            }
-            
-
             var usersToDelete = await DB.Users.Where(u => rowIDs.Contains(u.ID)).ToListAsync();
 
             if (usersToDelete.Any(u => u.Name == "admin"))
@@ -198,17 +184,15 @@ namespace FineUI.Core.AppBox.Pages.Admin
         #endregion
 
 
-        #region Grid1_RowCommand
+        #region Grid1_Delete
 
-        protected async Task Grid1_RowCommandAsync(object sender, GridRowCommandEventArgs e)
+        [CheckPower("CoreUserDelete")]
+        protected async Task Grid1_DeleteAsync(object sender, GridRowCommandEventArgs e)
         {
-            if (e.CommandName == "Delete")
-            {
-                // 删除行
-                var rowID = Convert.ToInt32(e.RowID);
+            // 删除行
+            var rowID = Convert.ToInt32(e.RowID);
 
-                await DeleteRowsAsync(new int[] { rowID });
-            }
+            await DeleteRowsAsync(new int[] { rowID });
         }
 
         #endregion

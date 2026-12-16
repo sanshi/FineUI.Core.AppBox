@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FineUI.Core.AppBox.Pages.Admin
 {
-    [CheckPower(Name = "CoreMenuNew")]
+    [CheckPower("CoreMenuNew")]
     public partial class MenuNewModel : AdminPageBase
     {
         #region Fields

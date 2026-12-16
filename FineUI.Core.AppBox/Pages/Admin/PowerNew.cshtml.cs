@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace FineUI.Core.AppBox.Pages.Admin
 {
-    [CheckPower(Name = "CorePowerNew")]
+    [CheckPower("CorePowerNew")]
     public partial class PowerNewModel : AdminPageBase
     {
         #region Fields
