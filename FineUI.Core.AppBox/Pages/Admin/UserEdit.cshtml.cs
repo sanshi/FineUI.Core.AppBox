@@ -44,7 +44,7 @@ namespace FineUI.Core.AppBox.Pages.Admin
 
             if (_storedUser.Name == "admin" && GetIdentityName() != "admin")
             {
-                FineUI.Core.PageContext.AbortPage("你无权编辑超级管理员！", ActiveWindow.HideCommand());
+                FineUI.Core.PageContext.AbortPage("你无权编辑超级管理员！", MessageBoxKind.Error, ActiveWindow.HideCommand());
                 return;
             }
 

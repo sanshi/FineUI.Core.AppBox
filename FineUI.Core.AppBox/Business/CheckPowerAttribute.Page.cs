@@ -51,7 +51,7 @@ namespace FineUI.Core.AppBox
             else if (HttpMethods.IsPost(method) && UIHelper.IsFineUIAjaxPostBack())
             {
                 // 页面打开后被撤权，回发在加载业务数据前就被拒绝。只提示权限变化，不再显示表单校验信息。
-                PageContext.Execute(ClientCommand.Alert(PageBase.CHECK_POWER_FAIL_PAGE_MESSAGE, MessageBoxIcon.Warning));
+                PageContext.Execute(ClientCommand.Alert(PageBase.CHECK_POWER_FAIL_PAGE_MESSAGE, MessageBoxKind.Warning));
                 context.Result = UIHelper.Result(checkModelState: false);
             }
             else

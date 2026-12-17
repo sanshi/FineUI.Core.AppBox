@@ -154,7 +154,7 @@ namespace FineUI.Core.AppBox.Pages.Admin
             // 列表里看不到 admin，但回传的主键不可信：超级管理员不能被禁用
             if (await DB.Users.AnyAsync(u => rowIDs.Contains(u.ID) && u.Name == "admin"))
             {
-                Alert.ShowInTop("不能修改超级管理员（admin）的启用状态！");
+                Alert.ShowInTop("不能修改超级管理员（admin）的启用状态！", MessageBoxKind.Warning);
                 return;
             }
 
@@ -170,7 +170,7 @@ namespace FineUI.Core.AppBox.Pages.Admin
 
             if (usersToDelete.Any(u => u.Name == "admin"))
             {
-                Alert.ShowInTop("不能删除超级管理员（admin）！");
+                Alert.ShowInTop("不能删除超级管理员（admin）！", MessageBoxKind.Warning);
                 return;
             }
 
