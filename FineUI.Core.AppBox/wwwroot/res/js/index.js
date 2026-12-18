@@ -202,7 +202,7 @@ function activeTabAndUpdate(tabId, param1) {
 function notify(msg) {
     F.notify({
         message: msg,
-        messageIcon: 'information',
+        messageKind: 'information',
         target: '_top',
         header: false,
         displayMilliseconds: 3 * 1000,
