@@ -24,9 +24,9 @@
     --f-border-radius: 6px;
 
     /* 派生变量 */
-    --f-messagebox-info-color: #1677ff;
-    --f-messagebox-info-background-color: #e6f4ff;
-    --f-messagebox-info-border-color: #91caff;
+    --f-messagebox-info-color: #3b746f;
+    --f-messagebox-info-background-color: #eff7f6;
+    --f-messagebox-info-border-color: #b3d5d1;
     --f-primary-background-color: #007465;
     --f-primary-text-color: #fff;
     --f-tabstrip-inkbar-color: #007465;
@@ -60,7 +60,7 @@
     --f-primary-bg-dark: #005d51;
     --f-primary-bg-hover: #006356;
     --f-checkbox-switch-color: #8f8f8f;
-    --f-messagebox-info-button-color: #1057ba;
+    --f-messagebox-info-button-color: #336561;
     --f-messagebox-success-button-color: #2e6e0f;
     --f-messagebox-warning-button-color: #80580a;
     --f-messagebox-error-button-color: #a83334;
