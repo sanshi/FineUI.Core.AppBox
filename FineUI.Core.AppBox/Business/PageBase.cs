@@ -234,32 +234,32 @@ namespace FineUI.Core.AppBox
         /// <param name="message"></param>
         public virtual void ShowNotify(string message)
         {
-            ShowNotify(message, MessageBoxIcon.Information);
+            ShowNotify(message, MessageBoxKind.Information);
         }
 
         /// <summary>
         /// 显示通知对话框
         /// </summary>
         /// <param name="message"></param>
-        /// <param name="messageIcon"></param>
-        public virtual void ShowNotify(string message, MessageBoxIcon messageIcon)
+        /// <param name="messageKind">通知的消息类别。</param>
+        public virtual void ShowNotify(string message, MessageBoxKind messageKind)
         {
-            ShowNotify(message, messageIcon, Target.Top);
+            ShowNotify(message, messageKind, Target.Top);
         }
 
         /// <summary>
         /// 显示通知对话框
         /// </summary>
         /// <param name="message"></param>
-        /// <param name="messageIcon"></param>
+        /// <param name="messageKind">通知的消息类别。</param>
         /// <param name="target"></param>
-        public virtual void ShowNotify(string message, MessageBoxIcon messageIcon, Target target)
+        public virtual void ShowNotify(string message, MessageBoxKind messageKind, Target target)
         {
             Notify n = new Notify
             {
                 Target = target,
                 Message = message,
-                MessageBoxIcon = messageIcon,
+                MessageBoxKind = messageKind,
                 PositionX = Position.Center,
                 PositionY = Position.Top,
                 DisplayMilliseconds = 3000,
