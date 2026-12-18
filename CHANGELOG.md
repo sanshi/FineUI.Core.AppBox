@@ -8,6 +8,19 @@
 
 2009 年至今的历史记录保留原始措辞，仅归并了层次标记与分组标题。
 
+## v16.4.1（发布时间未定）
+
+### 新增
+
+- **[Core][Core.Dapper][Java]** 管理页面可在回发事件上声明 `CheckPower` 操作权限。例如用户列表的单行删除和批量删除都检查 `CoreUserDelete`，启用和禁用检查 `CoreUserEdit`。操作被拒绝时，弹框显示所缺权限的标题，服务端日志记录权限名和实际事件方法。
+
+### 变更
+
+- **[Core][Core.Dapper][Java]** 无权打开页面时跳转到独立的 403 页面。页面打开后被撤销访问权限，再次查询等 FineUI 回发会显示警告并保留原页面，其他非 GET 请求直接返回 HTTP 403。
+- **[Core][Core.Dapper][Java]** 默认开启自定义回发按名称映射。迁移自定义页面时，请检查 `Page_CustomEvent` 和同名事件方法，避免在两个入口重复执行保存或删除。
+- **[Core][Core.Dapper][Java]** **不兼容提醒**　`PageBase.ShowNotify`（Java 为 `showNotify`）的类别参数由 `MessageBoxIcon` 改为 `MessageBoxKind`。合并新版基类时请同步修改调用和重写方法。只传消息正文的调用无需调整。
+- 五套 AppBox 默认开启消息框配色和紧凑布局。操作权限不足时显示需要手动关闭的错误弹框。
+
 ## v16.4.0（2026-12-16）
 
 ### 新增
