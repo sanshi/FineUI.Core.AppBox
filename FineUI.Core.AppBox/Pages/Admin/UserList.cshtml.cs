@@ -187,7 +187,7 @@ namespace FineUI.Core.AppBox.Pages.Admin
         #region Grid1_Delete
 
         [CheckPower("CoreUserDelete")]
-        protected async Task Grid1_DeleteAsync(object sender, GridRowCommandEventArgs e)
+        protected async Task Grid1_DeleteAsync(object sender, GridCommandEventArgs e)
         {
             // 删除行
             var rowID = Convert.ToInt32(e.RowID);
