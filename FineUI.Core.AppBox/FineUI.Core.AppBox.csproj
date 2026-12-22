@@ -2,6 +2,7 @@
 
 	<PropertyGroup>
 		<TargetFramework>net8.0</TargetFramework>
+		<FineUIRazorFormsGenerateDesigner>true</FineUIRazorFormsGenerateDesigner>
 		<RazorCompileOnBuild>false</RazorCompileOnBuild>
 		<MvcRazorCompileOnPublish>true</MvcRazorCompileOnPublish>
 		<RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>

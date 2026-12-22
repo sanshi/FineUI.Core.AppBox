@@ -1,4 +1,20 @@
 <Project>
   <Import Project="$(MSBuildThisFileDirectory)FineUI.Core.Enterprise.targets"
           Condition="Exists('$(MSBuildThisFileDirectory)FineUI.Core.Enterprise.targets')" />
+
+  <PropertyGroup Condition="'$(FineUIUseLocalSource)' == 'true' and '$(FineUIRazorFormsGenerateDesigner)' == 'true'">
+    <FineUILocalGeneratorProject Condition="'$(FineUILocalGeneratorProject)' == '' and '$(FineUILocalProject)' != ''">$([System.IO.Path]::GetDirectoryName('$(FineUILocalProject)'))/../FineUI.Core.SourceGenerator/FineUI.Core.SourceGenerator.csproj</FineUILocalGeneratorProject>
+    <_FineUILocalTargets>$([System.IO.Path]::GetDirectoryName('$(FineUILocalGeneratorProject)'))/FineUI.Core.RazorForms.targets</_FineUILocalTargets>
+  </PropertyGroup>
+  <Import Project="$(_FineUILocalTargets)" Condition="'$(_FineUILocalTargets)' != '' and Exists('$(_FineUILocalTargets)')" />
+
+  <Target Name="ValidateFineUIRazorFormsSetup" BeforeTargets="PrepareForBuild"
+          Condition="'$(DesignTimeBuild)' != 'true'">
+    <Error Condition="'$(FineUIRazorFormsGenerateDesigner)' != '' and '$(FineUIRazorFormsGenerateDesigner)' != 'true' and '$(FineUIRazorFormsGenerateDesigner)' != 'false'"
+           Text="FineUIRazorFormsGenerateDesigner 只接受 true 或 false。" />
+    <Error Condition="'$(FineUIRazorFormsGenerateDesigner)' == 'true' and '$(_FineUIRazorFormsImported)' != 'true'"
+           Text="未导入 FineUI.Core.RazorForms.targets。请还原支持生成器的配套包，或恢复旧设计文件并关闭开关。本地源码请核对 $(_FineUILocalTargets) 并重跑 npm run sync-public-local-overrides。" />
+    <Error Condition="'$(FineUIUseLocalSource)' == 'true' and Exists('$(MSBuildThisFileDirectory)FineUI.Core.Enterprise.targets')"
+           Text="本地源码和传统企业 DLL 引用不能同时启用，请用原包卸载或关闭 FineUIUseLocalSource。" />
+  </Target>
 </Project>

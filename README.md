@@ -12,13 +12,13 @@ FineUI.Core.AppBox 是 FineUI 官方应用系统样板，一个基于 FineUI.Cor
 
 项目文件已声明从公共软件包仓库获取的 NuGet 包 `FineUI.Core`。正常联网构建时，包管理器会自动还原依赖。
 
-## 生成设计时文件
+## RazorForms 控件字段
 
-安装 Node.js 后，双击仓库根目录的 `生成并监听设计时文件.bat`。脚本会先扫描页面，再持续监听 `.cshtml` 与对应后台文件的改动；按回车或关闭窗口即可停止。
+本项目已在 Web 项目的 `.csproj` 中设置 `<FineUIRazorFormsGenerateDesigner>true</FineUIRazorFormsGenerateDesigner>`。还原依赖后执行 `dotnet build`，编译器会为页面模型生成控件字段，无需运行监听脚本或提交设计文件。
 
-只有页面声明了可生成字段的 FineUI 控件时，才会生成 `.cshtml.designer.cs`；没有控件字段的页面不会生成空的设计时文件。工具会清理已不再需要的自动生成文件，保留无法确认来源或包含手写成员的文件。
+在 `.cshtml` 中给控件指定固定 ID，例如 `<f:Label ID="labStatus" Text="就绪" />`，在同页 `.cshtml.cs` 的 `partial` 模型类中即可使用 `labStatus.Text`。增删控件或修改 ID 后重新构建。动态创建的控件仍由业务代码管理。
 
-只检查文件是否需要生成、更新或清理，可在仓库根目录运行 `.\生成并监听设计时文件.bat --check`；只生成一次而不监听，可运行 `node tools/generate-designers.mjs`。
+此开关只对本项目生效。已有项目升级 FineUI.Core 时可继续使用原设计文件。迁移前请先备份并核对旧文件、保留手写代码、停用旧生成任务，避免同一字段重复声明。
 
 ## 构建
 
