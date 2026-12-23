@@ -3,7 +3,7 @@
           Condition="Exists('$(MSBuildThisFileDirectory)FineUI.Core.Enterprise.targets')" />
 
   <PropertyGroup Condition="'$(FineUIUseLocalSource)' == 'true' and '$(FineUIRazorFormsGenerateDesigner)' == 'true'">
-    <FineUILocalGeneratorProject Condition="'$(FineUILocalGeneratorProject)' == '' and '$(FineUILocalProject)' != ''">$([System.IO.Path]::GetDirectoryName('$(FineUILocalProject)'))/../FineUI.Core.SourceGenerator/FineUI.Core.SourceGenerator.csproj</FineUILocalGeneratorProject>
+    <FineUILocalGeneratorProject Condition="'$(FineUILocalGeneratorProject)' == '' and '$(FineUILocalProject)' != ''">$([System.IO.Path]::GetDirectoryName('$(FineUILocalProject)'))/../FineUI.Core.RazorForms.SourceGenerator/FineUI.Core.RazorForms.SourceGenerator.csproj</FineUILocalGeneratorProject>
     <_FineUILocalTargets>$([System.IO.Path]::GetDirectoryName('$(FineUILocalGeneratorProject)'))/FineUI.Core.RazorForms.targets</_FineUILocalTargets>
   </PropertyGroup>
   <Import Project="$(_FineUILocalTargets)" Condition="'$(_FineUILocalTargets)' != '' and Exists('$(_FineUILocalTargets)')" />
