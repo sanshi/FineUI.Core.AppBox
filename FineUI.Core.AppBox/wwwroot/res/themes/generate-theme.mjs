@@ -317,6 +317,23 @@ function computeThemeVars(themeName, config) {
     // 条件分支
     const conditional = {};
 
+    // Start 虽然正文近白，表头却是蓝底白字。浅字表头沿用偏亮的分隔线，避免继续压暗底色后看不清列界。
+    // 自定义主题用 var(...) 等动态颜色时，生成阶段无法比较明暗，沿用主题自身的深色标志。
+    const gridHeader = precomputed['grid-header-background-color'];
+    const gridHeaderText = coreColors['default-text-color'];
+    const hexColor = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
+    const lightHeaderText = hexColor.test(gridHeader) && hexColor.test(gridHeaderText)
+        ? relativeLuminance(hexToRgb(gridHeaderText)) > relativeLuminance(hexToRgb(gridHeader))
+        : isDark;
+    if (lightHeaderText) {
+        conditional['grid-header-divider-color'] =
+            'color-mix(in srgb, var(--f-content-border-color) 92%, var(--f-default-text-color))';
+    } else {
+        // 浅色行列头从自己的底色加深。例如淡蓝表头能看清分组，正文仍保留原有的浅色网格。
+        conditional['grid-header-divider-color'] =
+            'color-mix(in srgb, var(--f-grid-header-background-color) 92%, black)';
+    }
+
     // 图标跨主题保持一致，底色和边框按明暗分开。浅色也明确输出，旧主题才需要按原底色混色。
     conditional['messagebox-success-background-color'] = isDark ? '#152717' : '#f6ffed';
     conditional['messagebox-success-border-color'] = isDark ? '#315522' : '#b7eb8f';

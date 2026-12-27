@@ -66,6 +66,7 @@
     --f-messagebox-error-button-color: #a83334;
 
     /* 条件分支覆盖 */
+    --f-grid-header-divider-color: color-mix(in srgb, var(--f-grid-header-background-color) 92%, black);
     --f-messagebox-success-background-color: #f6ffed;
     --f-messagebox-success-border-color: #b7eb8f;
     --f-messagebox-warning-background-color: #fffbe6;
