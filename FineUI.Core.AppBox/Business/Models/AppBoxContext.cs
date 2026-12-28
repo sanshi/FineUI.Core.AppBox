@@ -105,6 +105,11 @@ namespace FineUI.Core.AppBox
                 .IsRequired(false);
 
 
+            modelBuilder.Entity<Online>()
+                .HasIndex(o => o.UserID)
+                .IsUnique()
+                .HasDatabaseName("UX_Onlines_UserID");
+
             // 单个导航属性
             modelBuilder.Entity<Online>()
                 .HasOne(o => o.User)

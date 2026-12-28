@@ -45,6 +45,8 @@ dotnet run --project FineUI.Core.AppBox/FineUI.Core.AppBox.csproj
 
 数据库用 Entity Framework Core 的 Code First 模式，表结构在第一次运行时自动创建；连接串取自 `appsettings.json` 的 `ConnectionStrings:SQLServer`（`Startup.cs` 里的 `options.UseSqlServer(...)`）。默认管理员账号是 `admin`，密码 `admin`。
 
+**升级已有数据库**　新库会自动创建索引，已有库需要手动升级。升级前备份数据库并停止所有应用实例，在原库执行 [database/SQLServer/upgrade-online-user.sql](database/SQLServer/upgrade-online-user.sql)，成功后再启动新版应用。脚本只清理重复的在线状态，每个用户保留最后活跃的一条，并为 `UserID` 添加唯一约束。脚本可重复执行。
+
 **不需要授权文件**：本仓库引用的是公共 NuGet 包 `FineUI.Core`（社区版），社区版不做授权校验，克隆下来就能直接跑。
 
 ## 发布历史

@@ -12,7 +12,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.AspNetCore.Mvc;
 using System.Configuration;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.AspNetCore.Mvc.Filters;
 
@@ -300,22 +300,42 @@ namespace FineUI.Core.AppBox
 
         protected async Task RegisterOnlineUserAsync(int userID)
         {
-            DateTime now = DateTime.Now;
-
-            Online online = await DB.Onlines.Where(o => o.UserID == userID).FirstOrDefaultAsync();
-
-            // 如果不存在，就创建一条新的记录
-            if (online == null)
+            Online online = await DB.Onlines.SingleOrDefaultAsync(o => o.UserID == userID);
+            bool isNew = online == null;
+            if (isNew)
             {
-                online = new Online();
+                online = new Online { UserID = userID };
                 DB.Onlines.Add(online);
             }
-            online.UserID = userID;
+
+            DateTime now = DateTime.Now;
             online.IPAdddress = Request.HttpContext.Connection.RemoteIpAddress.ToString();
             online.LoginTime = now;
             online.UpdateTime = now;
 
-            await DB.SaveChangesAsync();
+            try
+            {
+                await DB.SaveChangesAsync();
+            }
+            catch (DbUpdateException ex) when (isNew &&
+                ex.InnerException is SqlException sql &&
+                (sql.Number == 2601 || sql.Number == 2627) &&
+                ex.Entries.Any(entry => entry.Entity == online))
+            {
+                // 已有库的唯一索引可能使用其他名称。取消待插入对象，再按用户确认是否已被另一会话登记。
+                DB.Entry(online).State = EntityState.Detached;
+                Online existing = await DB.Onlines.SingleOrDefaultAsync(o => o.UserID == userID);
+                if (existing == null)
+                {
+                    throw;
+                }
+
+                now = DateTime.Now;
+                existing.IPAdddress = online.IPAdddress;
+                existing.LoginTime = now;
+                existing.UpdateTime = now;
+                await DB.SaveChangesAsync();
+            }
 
             // 记录本次更新时间
             HttpContext.Session.SetObject<DateTime>(SK_ONLINE_UPDATE_TIME, now);
