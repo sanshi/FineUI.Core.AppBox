@@ -12,7 +12,6 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.AspNetCore.Mvc;
 using System.Configuration;
-using Microsoft.Data.SqlClient;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.AspNetCore.Mvc.Filters;
 
@@ -282,41 +281,26 @@ namespace FineUI.Core.AppBox
 
         protected async Task RegisterOnlineUserAsync(int userID)
         {
-            Online online = await DB.Onlines.SingleOrDefaultAsync(o => o.UserID == userID);
-            bool isNew = online == null;
-            if (isNew)
+            DateTime now;
+            await using (var transaction = await DB.Database.BeginTransactionAsync())
             {
-                online = new Online { UserID = userID };
-                DB.Onlines.Add(online);
-            }
+                // 首次登录时还没有在线记录，先锁定这个用户，再查询在线状态。
+                await DB.LockUserAsync(userID);
 
-            DateTime now = DateTime.Now;
-            online.IPAdddress = Request.HttpContext.Connection.RemoteIpAddress.ToString();
-            online.LoginTime = now;
-            online.UpdateTime = now;
-
-            try
-            {
-                await DB.SaveChangesAsync();
-            }
-            catch (DbUpdateException ex) when (isNew &&
-                ex.InnerException is SqlException sql &&
-                (sql.Number == 2601 || sql.Number == 2627) &&
-                ex.Entries.Any(entry => entry.Entity == online))
-            {
-                // 已有库的唯一索引可能使用其他名称。取消待插入对象，再按用户确认是否已被另一会话登记。
-                DB.Entry(online).State = EntityState.Detached;
-                Online existing = await DB.Onlines.SingleOrDefaultAsync(o => o.UserID == userID);
-                if (existing == null)
+                Online online = await DB.Onlines.SingleOrDefaultAsync(o => o.UserID == userID);
+                if (online == null)
                 {
-                    throw;
+                    online = new Online { UserID = userID };
+                    DB.Onlines.Add(online);
                 }
 
                 now = DateTime.Now;
-                existing.IPAdddress = online.IPAdddress;
-                existing.LoginTime = now;
-                existing.UpdateTime = now;
+                online.IPAdddress = Request.HttpContext.Connection.RemoteIpAddress.ToString();
+                online.LoginTime = now;
+                online.UpdateTime = now;
+
                 await DB.SaveChangesAsync();
+                await transaction.CommitAsync();
             }
 
             // 记录本次更新时间

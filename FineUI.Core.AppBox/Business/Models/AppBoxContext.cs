@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Web;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Hosting;
@@ -23,6 +24,12 @@ namespace FineUI.Core.AppBox
         public DbSet<Power> Powers { get; set; }
         public DbSet<Menu> Menus { get; set; }
 
+        // 在事务内锁定已有的用户行，让同一用户的登录请求依次登记在线状态。
+        internal async Task LockUserAsync(int userID)
+        {
+            await Database.SqlQuery<int>(
+                $"SELECT ID AS [Value] FROM dbo.Users WITH (UPDLOCK) WHERE ID = {userID}").SingleAsync();
+        }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
