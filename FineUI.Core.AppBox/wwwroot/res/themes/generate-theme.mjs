@@ -131,7 +131,12 @@ function messageButtonColor(icon, background) {
         return 'initial';
     }
 
-    const source = hexToRgb(icon);
+    return colorWithContrast(icon, background, 6);
+}
+
+// 按原色逐步加深或提亮，达到目标对比度就停下。调用前先确认两个颜色都是十六进制值。
+function colorWithContrast(foreground, background, minimum) {
+    const source = hexToRgb(foreground);
     const surface = relativeLuminance(hexToRgb(background));
     // 对中间亮度的自定义底色，向最终对比度更高的一端调整。
     const blackContrast = (surface + 0.05) / 0.05;
@@ -142,7 +147,7 @@ function messageButtonColor(icon, background) {
         const color = { r: mix(source.r), g: mix(source.g), b: mix(source.b) };
         const text = relativeLuminance(color);
         const contrast = (Math.max(surface, text) + 0.05) / (Math.min(surface, text) + 0.05);
-        if (contrast >= 6) {
+        if (contrast >= minimum) {
             return rgbToHex(color.r, color.g, color.b);
         }
     }
@@ -317,11 +322,39 @@ function computeThemeVars(themeName, config) {
     // 条件分支
     const conditional = {};
 
+    const hexColor = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
+
+    // 暗色主题的选中行也可能是亮蓝底。逐个检查实际底色，避免整套主题只按正文的明暗选色。
+    // 颜色写成 var(...) 时由浏览器解析，无法预计算的状态沿用基础色，主题作者也可以单独指定。
+    const gridMarkers = {
+        'grid-row-inserted': isDark ? '#4ade80' : '#16834b',
+        'grid-cell-dirty': isDark ? '#fbbf24' : '#b36b00'
+    };
+    const gridHeader = precomputed['grid-header-background-color'];
+    for (const [marker, defaultColor] of Object.entries(gridMarkers)) {
+        const base = c[marker + '-color'] || defaultColor;
+        precomputed[marker + '-color'] = base;
+        const surfaces = { hover: hoverBg, active: activeBg };
+        // 启用行头时，新增竖线画在行号旁。行头始终使用表头底色，选中行时也不会换成正文的选中底色。
+        if (marker === 'grid-row-inserted') {
+            surfaces.header = gridHeader;
+        }
+        for (const [state, background] of Object.entries(surfaces)) {
+            const key = marker + '-' + state + '-color';
+            if (c[key]) {
+                conditional[key] = c[key];
+            } else if (hexColor.test(base) && hexColor.test(background)) {
+                const adjusted = colorWithContrast(base, background, 3);
+                if (adjusted !== base.toLowerCase()) {
+                    conditional[key] = adjusted;
+                }
+            }
+        }
+    }
+
     // Start 虽然正文近白，表头却是蓝底白字。浅字表头沿用偏亮的分隔线，避免继续压暗底色后看不清列界。
     // 自定义主题用 var(...) 等动态颜色时，生成阶段无法比较明暗，沿用主题自身的深色标志。
-    const gridHeader = precomputed['grid-header-background-color'];
     const gridHeaderText = coreColors['default-text-color'];
-    const hexColor = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
     const lightHeaderText = hexColor.test(gridHeader) && hexColor.test(gridHeaderText)
         ? relativeLuminance(hexToRgb(gridHeaderText)) > relativeLuminance(hexToRgb(gridHeader))
         : isDark;

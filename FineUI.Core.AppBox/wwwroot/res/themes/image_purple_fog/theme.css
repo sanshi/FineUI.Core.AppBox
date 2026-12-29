@@ -60,6 +60,8 @@
     --f-primary-bg-dark: #523777;
     --f-primary-bg-hover: #583b7f;
     --f-checkbox-switch-color: #8f8f8f;
+    --f-grid-row-inserted-color: #16834b;
+    --f-grid-cell-dirty-color: #b36b00;
     --f-messagebox-info-button-color: #68537e;
     --f-messagebox-success-button-color: #2e6e0f;
     --f-messagebox-warning-button-color: #80580a;
