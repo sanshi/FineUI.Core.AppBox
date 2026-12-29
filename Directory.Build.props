@@ -1,11 +1,11 @@
 <Project>
   <PropertyGroup>
-    <FineUIReleaseVersion>16.4.3</FineUIReleaseVersion>
+    <FineUIReleaseVersion>16.4.5</FineUIReleaseVersion>
     <Version>$(FineUIReleaseVersion)</Version>
-    <AssemblyVersion>16.4.3.0</AssemblyVersion>
-    <FileVersion>16.4.3.0</FileVersion>
+    <AssemblyVersion>16.4.5.0</AssemblyVersion>
+    <FileVersion>16.4.5.0</FileVersion>
     <InformationalVersion>$(FineUIReleaseVersion)</InformationalVersion>
-    <FineUIPackageVersion Condition="'$(FineUIPackageVersion)' == ''">16.4.3</FineUIPackageVersion>
+    <FineUIPackageVersion Condition="'$(FineUIPackageVersion)' == ''">16.4.5</FineUIPackageVersion>
     <FineUIUseLocalSource Condition="'$(FineUIUseLocalSource)' == ''">false</FineUIUseLocalSource>
   </PropertyGroup>
 
