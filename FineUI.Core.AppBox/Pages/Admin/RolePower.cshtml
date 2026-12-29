@@ -62,21 +62,10 @@
                         <Toolbars>
                             <f:Toolbar ID="Toolbar1">
                                 <Items>
-                                    <f:Button ID="btnSelectAll" Text="全选">
-                                        <Listeners>
-                                            <f:Listener Event="click" Handler="onSelectAllClick"></f:Listener>
-                                        </Listeners>
-                                    </f:Button>
-                                    <f:Button ID="btnUnselectAll" Text="反选">
-                                        <Listeners>
-                                            <f:Listener Event="click" Handler="onUnselectAllClick"></f:Listener>
-                                        </Listeners>
-                                    </f:Button>
+                                    <f:Button ID="btnSelectAll" Text="全选" ClickHandler="onSelectAllClick"></f:Button>
+                                    <f:Button ID="btnUnselectAll" Text="反选" ClickHandler="onUnselectAllClick"></f:Button>
                                     <f:ToolbarSeparator></f:ToolbarSeparator>
-                                    <f:Button ID="btnGroupUpdate" ButtonColor="Primary" Icon="GroupEdit" Text="更新当前角色权限">
-                                        <Listeners>
-                                            <f:Listener Event="click" Handler="savePowers"></f:Listener>
-                                        </Listeners>
+                                    <f:Button ID="btnGroupUpdate" ButtonColor="Primary" Icon="GroupEdit" Text="更新当前角色权限" ClickHandler="onSavePowersClick">
                                     </f:Button>
                                 </Items>
                             </f:Toolbar>
@@ -94,16 +83,8 @@
 
     <f:Menu ID="Menu2">
         <Items>
-            <f:MenuButton ID="menuSelectRows" Text="全选行">
-                <Listeners>
-                    <f:Listener Event="click" Handler="onSelectAllClick"></f:Listener>
-                </Listeners>
-            </f:MenuButton>
-            <f:MenuButton ID="menuUnSelectRows" Text="取消行">
-                <Listeners>
-                    <f:Listener Event="click" Handler="onUnselectAllClick"></f:Listener>
-                </Listeners>
-            </f:MenuButton>
+            <f:MenuButton ID="menuSelectRows" Text="全选行" ClickHandler="onSelectAllClick"></f:MenuButton>
+            <f:MenuButton ID="menuUnSelectRows" Text="取消行" ClickHandler="onUnselectAllClick"></f:MenuButton>
         </Items>
     </f:Menu>
 
@@ -169,7 +150,7 @@ function updateRolePowers(powerIds) {
     });
 }
 
-function savePowers() {
+function onSavePowersClick(event) {
     var selectedPowerIDs = [];
     getAllCheckboxEls().each(function () {
         const checkboxValue = parseInt(this.value, 10);
@@ -178,7 +159,7 @@ function savePowers() {
         }
     });
 
-    // 触发后台事件
+    // 提交当前角色勾选的全部权限，空数组表示取消该角色的全部授权。
     F.customEvent('Grid2_SavePowers', {
         powerIDs: selectedPowerIDs
     });

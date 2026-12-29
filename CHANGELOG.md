@@ -10,6 +10,10 @@
 
 ## v16.4.3（2026-12-29）
 
+### 变更
+
+- **[Core][Core.Dapper]** 启动时移除 `AddNewtonsoftJson()`，普通 JSON 接口使用 ASP.NET Core 默认的 System.Text.Json。FineUI 控件回发仍沿用原有格式。已有项目若直接返回 `JObject`、`JArray` 等对象，可保留原配置。
+
 ### 修复
 
 - 修复同一账号并发登录时可能产生多条在线记录的问题。多个浏览器都能正常登录，「在线统计」中同一用户只显示一行。Core、Pro 和 Java 在同一个事务中先锁定用户记录，再查询和保存在线状态。

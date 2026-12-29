@@ -48,7 +48,7 @@ namespace FineUI.Core.AppBox
             services.AddFineUI(Configuration);
 
             // AddFineUI 已自动登记 FineUI 专属模型绑定器，以及启用 RazorForms 时所需的过滤器。
-            services.AddRazorPages().AddNewtonsoftJson().AddRazorRuntimeCompilation();
+            services.AddRazorPages().AddRazorRuntimeCompilation();
 
 
             // 设置数据库连接字符串（目前仅在 SQL Server 下测试通过）

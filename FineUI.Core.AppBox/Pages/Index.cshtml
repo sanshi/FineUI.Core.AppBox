@@ -65,28 +65,16 @@
                         <div id="header" class="f-widget-header f-mainheader">
                             <div class="header-left">
                                 <f:Button ID="btnCollapseSidebar" CssClass="icononlyaction" ToolTip="折叠/展开侧边栏" IconAlign="Top" IconFont="_Fold"
-                                    EnableDefaultState="false" TabIndex="-1">
-                                    <Listeners>
-                                        <f:Listener Event="click" Handler="onFoldClick" />
-                                    </Listeners>
-                                </f:Button>
+                                    EnableDefaultState="false" TabIndex="-1" ClickHandler="onFoldClick"></f:Button>
                             </div>
                             <div class="header-right">
                                 <f:Button CssClass="icontopaction" ID="Button1" Text="下载源码" IconAlign="Top" IconFont="_Download" EnableDefaultState="false"
-                                    EnableDefaultCorner="false">
-                                    <Listeners>
-                                        <f:Listener Event="click" Handler="onDownloadClick"></f:Listener>
-                                    </Listeners>
-                                </f:Button>
+                                    EnableDefaultCorner="false" ClickHandler="onDownloadClick"></f:Button>
                                 <f:Button ID="btnSystemHelp" Text="系统帮助" CssClass="icontopaction" MenuID="helpMenu" IconAlign="Top" IconFont="_Question"
                                     EnableDefaultState="false" EnableDefaultCorner="false" ShowMenuIcon="false">
                                 </f:Button>
                                 <f:Button CssClass="icontopaction" ID="btnThemeSelect" Text="主题仓库" IconAlign="Top" IconFont="_Skin" EnableDefaultState="false"
-                                    EnableDefaultCorner="false" TabIndex="-1">
-                                    <Listeners>
-                                        <f:Listener Event="click" Handler="onThemeSelectClick" />
-                                    </Listeners>
-                                </f:Button>
+                                    EnableDefaultCorner="false" TabIndex="-1" ClickHandler="onThemeSelectClick"></f:Button>
                                 <f:Button ID="btnUserName" CssClass="userpicaction" IconUrl="@Url.Content("~/res/images/my-face-80.jpg")" IconAlign="Left" ShowMenuIcon="true"
                                     EnableDefaultState="false" EnableDefaultCorner="false">
                                     <Menu>
@@ -104,16 +92,8 @@
                             </f:Tab>
                         </Tabs>
                         <Tools>
-                            <f:Tool IconFont="_Refresh" CssClass="tabtool" ToolTip="刷新" ID="toolRefresh">
-                                <Listeners>
-                                    <f:Listener Event="click" Handler="onToolRefreshClick"></f:Listener>
-                                </Listeners>
-                            </f:Tool>
-                            <f:Tool IconFont="_Maximize" CssClass="tabtool" ToolTip="最大化" ID="toolMaximize">
-                                <Listeners>
-                                    <f:Listener Event="click" Handler="onToolMaximizeClick"></f:Listener>
-                                </Listeners>
-                            </f:Tool>
+                            <f:Tool IconFont="_Refresh" CssClass="tabtool" ToolTip="刷新" ID="toolRefresh" ClickHandler="onToolRefreshClick"></f:Tool>
+                            <f:Tool IconFont="_Maximize" CssClass="tabtool" ToolTip="最大化" ID="toolMaximize" ClickHandler="onToolMaximizeClick"></f:Tool>
                         </Tools>
                     </f:TabStrip>
                 </Items>

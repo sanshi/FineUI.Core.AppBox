@@ -58,7 +58,11 @@
 
 
         function renderImageUrl(value, params) {
-            var imageUrl = value.replace(/^~\//, F.baseUrl);
+            if (!value) {
+                return '';
+            }
+
+            const imageUrl = value.startsWith('~/') ? F.resolveUrl(value) : value;
             return '<img src="' + F.htmlEncode(imageUrl) + '" />';
         }
 
